@@ -246,7 +246,7 @@ public class CitaService {
 
 
     private void validarCita(Paciente paciente, Medico medico, Especialidad especialidad, Sede sede,
-                             LocalDate fecha, LocalTime hora, Long excluirCitaId) {
+                            LocalDate fecha, LocalTime hora, Long excluirCitaId) {
 
         if (LocalDateTime.of(fecha, hora).isBefore(LocalDateTime.now())) {
             throw new RuntimeException("No se puede agendar una cita en una fecha y hora pasadas");

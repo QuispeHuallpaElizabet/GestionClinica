@@ -30,10 +30,10 @@ public class HistorialCitaService {
 
     @Transactional
     public HistorialCita registrar(Cita cita, Usuario usuario, String accion,
-                                   EstadoCita estadoAnterior, EstadoCita estadoNuevo,
-                                   LocalDate fechaAnterior, LocalTime horaAnterior,
-                                   LocalDate fechaNueva, LocalTime horaNueva,
-                                   String observacion) {
+                                    EstadoCita estadoAnterior, EstadoCita estadoNuevo,
+                                    LocalDate fechaAnterior, LocalTime horaAnterior,
+                                    LocalDate fechaNueva, LocalTime horaNueva,
+                                    String observacion) {
 
         String obs = (observacion == null || observacion.isBlank()) ? null : observacion.trim();
 

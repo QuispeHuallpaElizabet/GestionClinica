@@ -101,7 +101,7 @@ public class PacienteService {
 
    
     @Transactional(readOnly = true)
-      public List<PacienteResponse> buscar(String dni, String nombre) {
+    public List<PacienteResponse> buscar(String dni, String nombre) {
         String dniLimpio = (dni == null) ? "" : dni.trim();
         String nombreLimpio = (nombre == null) ? "" : nombre.trim();
 
