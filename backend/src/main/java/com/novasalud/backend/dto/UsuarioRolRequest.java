@@ -1,13 +1,16 @@
 package com.novasalud.backend.dto;
 
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class UsuarioRolRequest {
 
     @NotNull(message = "El ID del usuario es obligatorio")
+    @Positive(message = "El ID del usuario debe ser positivo")
     private Long usuarioId;
 
     @NotNull(message = "El ID del rol es obligatorio")
+    @Positive(message = "El ID del rol debe ser positivo")
     private Long rolId;
 
     public UsuarioRolRequest() { }

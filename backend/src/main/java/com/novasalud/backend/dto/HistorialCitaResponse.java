@@ -18,6 +18,5 @@ public record HistorialCitaResponse(
         LocalDate fechaAnterior,
         LocalTime horaAnterior,
         LocalDate fechaNueva,
-        LocalTime horaNueva,
-        String observacion) {
+        LocalTime horaNueva) {
 }

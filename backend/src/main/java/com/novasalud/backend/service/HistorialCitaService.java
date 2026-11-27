@@ -14,6 +14,8 @@ import com.novasalud.backend.entity.Usuario;
 import com.novasalud.backend.enums.EstadoCita;
 import com.novasalud.backend.repository.CitaRepository;
 import com.novasalud.backend.repository.HistorialCitaRepository;
+import com.novasalud.backend.security.AutorizacionService;
+import com.novasalud.backend.security.UsuarioPrincipal;
 
 
 @Service
@@ -21,11 +23,14 @@ public class HistorialCitaService {
 
     private final HistorialCitaRepository historialCitaRepository;
     private final CitaRepository citaRepository;
+    private final AutorizacionService autorizacionService;
 
     public HistorialCitaService(HistorialCitaRepository historialCitaRepository,
-                                CitaRepository citaRepository) {
+                                CitaRepository citaRepository,
+                                AutorizacionService autorizacionService) {
         this.historialCitaRepository = historialCitaRepository;
         this.citaRepository = citaRepository;
+        this.autorizacionService = autorizacionService;
     }
 
     @Transactional
@@ -48,10 +53,10 @@ public class HistorialCitaService {
     }
 
     @Transactional(readOnly = true)
-    public List<HistorialCitaResponse> listarPorCita(Long citaId) {
-        if (!citaRepository.existsById(citaId)) {
-            throw new RuntimeException("Cita no encontrada con ID: " + citaId);
-        }
+    public List<HistorialCitaResponse> listarPorCita(Long citaId, UsuarioPrincipal principal) {
+        Cita cita = citaRepository.findById(citaId)
+                .orElseThrow(() -> new RuntimeException("Cita no encontrada con ID: " + citaId));
+        autorizacionService.validarLecturaCita(cita, principal);
         return historialCitaRepository.buscarPorCita(citaId).stream()
                 .map(this::toResponse)
                 .toList();
@@ -71,7 +76,6 @@ public class HistorialCitaService {
                 h.getFechaAnterior(),
                 h.getHoraAnterior(),
                 h.getFechaNueva(),
-                h.getHoraNueva(),
-                h.getObservacion());
+                h.getHoraNueva());
     }
 }

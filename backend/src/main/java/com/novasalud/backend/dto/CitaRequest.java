@@ -2,26 +2,31 @@ package com.novasalud.backend.dto;
 /**
  * DTO utilizado para agendar o reprogramar una cita médica.
  * Recibe las llaves foráneas (IDs) de las entidades relacionadas, junto con la fecha, hora y motivo.
- * No incluye el estado, ya que toda cita nueva nace como "PENDIENTE".
+ * No incluye el estado, ya que toda cita nueva nace como "CONFIRMADA".
  */
 import java.time.LocalDate;
 import java.time.LocalTime;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class CitaRequest {
 
     @NotNull(message = "El ID del paciente es obligatorio")
+    @Positive(message = "El ID del paciente debe ser positivo")
     private Long pacienteId;
 
     @NotNull(message = "El ID del médico es obligatorio")
+    @Positive(message = "El ID del médico debe ser positivo")
     private Long medicoId;
 
     @NotNull(message = "El ID de la especialidad es obligatorio")
+    @Positive(message = "El ID de la especialidad debe ser positivo")
     private Long especialidadId;
 
     @NotNull(message = "El ID de la sede es obligatorio")
+    @Positive(message = "El ID de la sede debe ser positivo")
     private Long sedeId;
 
     @NotNull(message = "La fecha de la cita es obligatoria")

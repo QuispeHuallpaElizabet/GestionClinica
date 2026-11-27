@@ -1,0 +1,33 @@
+:root {
+    /* Paleta NovaSalud */
+    --color-azul:         #2F3E3C;
+    --color-azul-suave:   #4B6360;
+    --color-verde-menta:  #BDDBD1;
+    --color-gris-claro:   #E7E9E3;
+    --color-blanco-roto:  #FBF9F1;
+    --color-azul-palido:  #E8F0F1;
+    --color-azul-cielo:   #C7E7EC;
+
+    /* Texto */
+    --text-main:          #2F3E3C;
+    --text-muted:         rgba(47, 62, 60, 0.7);
+    --text-soft:          rgba(47, 62, 60, 0.45);
+    --text-on-dark:       #FBF9F1;
+    --text-on-dark-muted: rgba(251, 249, 241, 0.82);
+
+    /* Tipografía */
+    --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    /* Radios */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 3px rgba(47, 62, 60, 0.08);
+    --shadow-md: 0 4px 20px rgba(47, 62, 60, 0.10);
+    --shadow-lg: 0 20px 60px rgba(47, 62, 60, 0.14);
+
+    /* Transiciones */
+    --transition: 0.2s ease;
+}

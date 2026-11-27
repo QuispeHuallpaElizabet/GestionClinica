@@ -7,6 +7,7 @@ package com.novasalud.backend.dto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class MedicoRegistroRequest {
@@ -16,9 +17,11 @@ public class MedicoRegistroRequest {
     private DatosPersonalesRequest datosPersonales;
 
     @NotNull(message = "El ID de la especialidad es obligatorio")
+    @Positive(message = "El ID de la especialidad debe ser positivo")
     private Long especialidadId;
 
     @NotNull(message = "El ID de la sede es obligatorio")
+    @Positive(message = "El ID de la sede debe ser positivo")
     private Long sedeId;
 
     @NotBlank(message = "El número de colegiatura es obligatorio")

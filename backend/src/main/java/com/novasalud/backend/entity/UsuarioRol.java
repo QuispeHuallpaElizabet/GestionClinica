@@ -13,23 +13,30 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotNull;
 
 @Entity 
-@Table (name="usuario_rol")
+@Table(name = "usuario_rol", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_usuario_rol_usuario_rol", columnNames = { "usuario_id", "rol_id" })
+})
 public class UsuarioRol {
 
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "El usuario es obligatorio")
     @ManyToOne (fetch = FetchType.LAZY, optional = false)
-    @JoinColumn (name="usuario_id")
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
+    @NotNull(message = "El rol es obligatorio")
     @ManyToOne (fetch = FetchType.LAZY, optional = false)
-    @JoinColumn (name="rol_id")
+    @JoinColumn(name = "rol_id", nullable = false)
     private Rol rol;
 
+    @NotNull(message = "El estado es obligatorio")
     @Enumerated (EnumType.STRING)
     @Column (nullable = false, length = 20)
     private EstadoGenerico estado = EstadoGenerico.ACTIVO;

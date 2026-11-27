@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -22,6 +24,7 @@ import com.novasalud.backend.dto.MedicoActualizacionRequest;
 import com.novasalud.backend.dto.MedicoRegistroRequest;
 import com.novasalud.backend.dto.MedicoResponse;
 import com.novasalud.backend.service.MedicoService;
+import com.novasalud.backend.security.UsuarioPrincipal;
 
 import jakarta.validation.Valid;
 
@@ -35,36 +38,49 @@ public class MedicoController {
     public MedicoController(MedicoService medicoService) { this.medicoService = medicoService; }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public ResponseEntity<MedicoResponse> crear(@Valid @RequestBody MedicoRegistroRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(medicoService.crear(request));
     }
 
     @GetMapping
-    public List<MedicoResponse> listar() { return medicoService.listar(); }
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
+    public List<MedicoResponse> listar(@AuthenticationPrincipal UsuarioPrincipal principal) {
+        return medicoService.listar(principal);
+    }
 
     @GetMapping("/{id}")
-    public MedicoResponse obtener(@PathVariable Long id) { return medicoService.obtener(id); }
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO')")
+    public MedicoResponse obtener(@PathVariable Long id, @AuthenticationPrincipal UsuarioPrincipal principal) {
+        return medicoService.obtener(id, principal);
+    }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public MedicoResponse actualizar(@PathVariable Long id,
             @Valid @RequestBody MedicoActualizacionRequest request) {
         return medicoService.actualizar(id, request);
     }
 
     @PatchMapping("/{id}/estado")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public MedicoResponse cambiarEstado(@PathVariable Long id, @RequestParam boolean activo) {
         return medicoService.cambiarEstado(id, activo);
     }
 
     @GetMapping("/disponibilidad")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO', 'PACIENTE')")
     public List<DisponibilidadResponse> disponibilidad(@RequestParam LocalDate fecha,
-            @RequestParam Long sedeId, @RequestParam Long especialidadId) {
-        return medicoService.disponibilidad(fecha, sedeId, especialidadId);
+            @RequestParam Long sedeId, @RequestParam Long especialidadId,
+            @AuthenticationPrincipal UsuarioPrincipal principal) {
+        return medicoService.disponibilidad(fecha, sedeId, especialidadId, principal);
     }
 
     @GetMapping("/{id}/agenda")
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO')")
     public List<AgendaCitaResponse> agenda(@PathVariable Long id, @RequestParam LocalDate fecha,
-            @RequestParam(defaultValue = "diaria") String vista) {
-        return medicoService.agenda(id, fecha, vista);
+            @RequestParam(defaultValue = "diaria") String vista,
+            @AuthenticationPrincipal UsuarioPrincipal principal) {
+        return medicoService.agenda(id, fecha, vista, principal);
     }
 }

@@ -32,12 +32,12 @@ public class HistorialCita {
     private Long idHistorial;
 
     @NotNull(message = "La cita es obligatoria")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_cita", nullable = false)
     private Cita cita;
 
     @NotNull(message = "El usuario que realiza la acción es obligatorio")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
@@ -54,6 +54,7 @@ public class HistorialCita {
     @Column(name = "estado_anterior", length = 20)
     private EstadoCita estadoAnterior;
 
+    @NotNull(message = "El estado nuevo es obligatorio")
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_nuevo", nullable = false, length = 20)
     private EstadoCita estadoNuevo;

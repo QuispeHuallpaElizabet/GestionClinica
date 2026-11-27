@@ -29,7 +29,7 @@ public class HorarioMedico {
     private Long idHorario;
 
     @NotNull(message = "El médico es obligatorio")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_medico", nullable = false)
     private Medico medico;
 

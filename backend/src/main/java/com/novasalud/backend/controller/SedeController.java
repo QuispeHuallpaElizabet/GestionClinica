@@ -5,7 +5,9 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.novasalud.backend.dto.SedeRequest;
 import com.novasalud.backend.entity.Sede;
+import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.SedeService;
 
 import jakarta.validation.Valid;
@@ -31,19 +34,24 @@ public class SedeController {
     public SedeController(SedeService sedeService) { this.sedeService = sedeService; }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public ResponseEntity<Sede> crear(@Valid @RequestBody SedeRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(sedeService.crearSede(request));
     }
 
     @GetMapping
-    public List<Sede> listar() { return sedeService.listarSedes(); }
+    public List<Sede> listar(@AuthenticationPrincipal UsuarioPrincipal principal) {
+        return sedeService.listarSedes(principal);
+    }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Sede actualizar(@PathVariable Long id, @Valid @RequestBody SedeRequest request) {
         return sedeService.actualizarSede(id, request);
     }
 
     @PatchMapping("/{id}/estado")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Map<String, String> desactivar(@PathVariable Long id) {
         sedeService.desactivarSede(id);
         return Map.of("mensaje", "Sede desactivada correctamente");
