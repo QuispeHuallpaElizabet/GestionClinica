@@ -1,7 +1,12 @@
 import Login from './pages/Login';
+import { AuthProvider } from './context/AuthContext';
 
 function App() {
-  return <Login />;
+    return (
+        <AuthProvider>
+            <Login />
+        </AuthProvider>
+    );
 }
 
 export default App;

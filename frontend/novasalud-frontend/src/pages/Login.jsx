@@ -1,32 +1,61 @@
+
 import { useState } from 'react';
 import TextField from '../components/TextField';
 import PasswordInput from '../components/PasswordInput';
 import Button from '../components/Button';
+import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
 function Login() {
+    const { login } = useAuth();
     const [correo, setCorreo] = useState('');
     const [contrasena, setContrasena] = useState('');
 
-    function handleSubmit(event) {
-        event.preventDefault();
-        // TODO: conectar con AuthService
-        console.info('[NovaSalud] Login (UI only):', { correo, contrasena });
+    const [cargando, setCargando] = useState(false);
+    const [error, setError] = useState('');
+    const [mensaje, setMensaje] = useState('');
+
+    async function handleSubmit(event) {
+    event.preventDefault();
+
+    setCargando(true);
+    setError('');
+    setMensaje('');
+
+    try {
+        const respuesta = await login({
+            correo,
+            contrasena
+        });
+
+        setMensaje(respuesta.mensaje);
+    } catch (error) {
+        setError(error.message);
+    } finally {
+        setCargando(false);
     }
+}
 
     return (
         <div className="login-page">
             <main className="login-card">
-                
+
                 <header className="login-card__header">
-                    <h2 className="login-card__title">Iniciar sesión</h2>
+                    <h2 className="login-card__title">
+                        Iniciar sesión
+                    </h2>
+
                     <p className="login-card__subtitle">
                         Ingresa con tu cuenta para continuar
                     </p>
                 </header>
 
-                <form className="login-form" onSubmit={handleSubmit} noValidate>
-                    
+                <form
+                    className="login-form"
+                    onSubmit={handleSubmit}
+                    noValidate
+                >
+
                     <TextField
                         id="correo"
                         label="Correo electrónico"
@@ -46,8 +75,20 @@ function Login() {
                         onChange={(e) => setContrasena(e.target.value)}
                     />
 
+                    {error && (
+                        <p className="login-error" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    {mensaje && (
+                        <p className="login-success" role="status">
+                            {mensaje}
+                        </p>
+                    )}
+
                     <Button type="submit">
-                        Iniciar sesión
+                        {cargando ? 'Ingresando...' : 'Iniciar sesión'}
                     </Button>
 
                 </form>
