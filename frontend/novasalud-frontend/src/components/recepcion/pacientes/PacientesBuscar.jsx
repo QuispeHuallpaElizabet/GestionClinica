@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TextField from '../../components/TextField';
-import Button from '../../components/Button';
+import TextField from '../../TextField';
+import Button from '../../Button';
 
 function PacientesBuscar({ onBuscar, onLimpiar, buscando }) {
     const [busqueda, setBusqueda] = useState('');

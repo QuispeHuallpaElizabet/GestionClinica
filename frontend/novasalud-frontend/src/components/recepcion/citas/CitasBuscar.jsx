@@ -1,4 +1,4 @@
-import Button from '../Button';
+import Button from '../../Button';
 import './CitasBuscar.css';
 
 function CitasBuscar({ fecha, onFechaChange, onLimpiar }) {

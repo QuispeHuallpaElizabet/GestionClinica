@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from 'react';
 
-import Modal from '../../components/common/Modal';
-import Button from '../../components/Button';
-import TextField from '../../components/TextField';
-import SelectField from '../../components/common/SelectField';
+import Modal from '../../common/Modal';
+import Button from '../../Button';
+import TextField from '../../TextField';
+import SelectField from '../../common/SelectField';
 
 import {
     listarSedes,
@@ -13,7 +13,7 @@ import {
     obtenerDisponibilidad,
     crearCita,
     reprogramarCita
-} from '../../services/citaService';
+} from '../../../services/citaService';
 
 import './CitaFormModal.css';
 
