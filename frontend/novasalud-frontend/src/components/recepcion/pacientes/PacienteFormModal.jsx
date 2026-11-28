@@ -1,10 +1,10 @@
 
 import { useState } from 'react';
 
-import Modal from '../../components/common/Modal';
-import TextField from '../../components/TextField';
-import Button from '../../components/Button';
-import { registrarPacienteAsistido } from '../../services/pacienteService';
+import Modal from '../../common/Modal';
+import TextField from '../../TextField';
+import Button from '../../Button';
+import { registrarPacienteAsistido } from '../../../services/pacienteService';
 
 const formularioInicial = {
     nombres: '',

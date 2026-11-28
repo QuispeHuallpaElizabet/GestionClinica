@@ -4,9 +4,9 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 import PageHeader from '../../components/common/PageHeader';
 import Button from '../../components/Button';
 
-import PacienteFormModal from './PacienteFormModal';
-import PacientesBuscar from './PacientesBuscar';
-import PacientesTabla from './PacientesTabla';
+import PacienteFormModal from '../../components/recepcion/pacientes/PacienteFormModal';
+import PacientesBuscar from '../../components/recepcion/pacientes/PacientesBuscar';
+import PacientesTabla from '../../components/recepcion/pacientes/PacientesTabla';
 
 import {
     listarPacientes,

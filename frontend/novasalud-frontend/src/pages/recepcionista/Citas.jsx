@@ -5,9 +5,9 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 import PageHeader from '../../components/common/PageHeader';
 import Button from '../../components/Button';
 
-import CitasBuscar from '../../components/citas/CitasBuscar';
-import CitasTabla from '../../components/citas/CitasTabla';
-import CitaFormModal from '../../components/citas/CitaFormModal';
+import CitasBuscar from '../../components/recepcion/citas/CitasBuscar';
+import CitasTabla from '../../components/recepcion/citas/CitasTabla';
+import CitaFormModal from '../../components/recepcion/citas/CitaFormModal';
 
 import {
     listarCitas,

@@ -1,6 +1,6 @@
-import DataTable from '../common/DataTable';
-import StatusBadge from '../common/StatusBadge';
-import EmptyState from '../common/EmptyState';
+import DataTable from '../../common/DataTable';
+import StatusBadge from '../../common/StatusBadge';
+import EmptyState from '../../common/EmptyState';
 
 import './CitasTabla.css';
 

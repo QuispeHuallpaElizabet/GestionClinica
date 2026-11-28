@@ -1,6 +1,6 @@
-import DataTable from '../../components/common/DataTable';
-import StatusBadge from '../../components/common/StatusBadge';
-import EmptyState from '../../components/common/EmptyState';
+import DataTable from '../../common/DataTable';
+import StatusBadge from '../../common/StatusBadge';
+import EmptyState from '../../common/EmptyState';
 
 function PacientesTabla({ pacientes, hayBusqueda, cargando }) {
     const columnas = [
