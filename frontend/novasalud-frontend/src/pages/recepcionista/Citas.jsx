@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import PageHeader from '../../components/common/PageHeader';
 import Button from '../../components/Button';
+import ConfirmDialog from '../../components/common/ConfirmDialog';
 
 import CitasBuscar from '../../components/recepcion/citas/CitasBuscar';
 import CitasTabla from '../../components/recepcion/citas/CitasTabla';
@@ -30,6 +31,9 @@ function Citas() {
 
     const [mostrarModal, setMostrarModal] = useState(false);
     const [citaEditar, setCitaEditar] = useState(null);
+
+    const [confirmacion, setConfirmacion] = useState(null);
+    const [procesando, setProcesando] = useState(false);
 
     useEffect(() => {
         cargarCitas();
@@ -59,57 +63,89 @@ function Citas() {
         setMostrarModal(true);
     }
 
+    function solicitarConfirmacion(tipo, cita) {
+        setError('');
+        setMensaje('');
+
+        setConfirmacion({ tipo, cita });
+    }
+
+    function cerrarConfirmacion() {
+        if (procesando) return;
+        setConfirmacion(null);
+    }
+
+    async function confirmarAccion() {
+        if (!confirmacion) return;
+
+        const { tipo, cita } = confirmacion;
+
+        setProcesando(true);
+        setError('');
+        setMensaje('');
+
+        try {
+            switch (tipo) {
+                case 'llegada':
+                    await registrarLlegada(cita.id);
+                    setMensaje('Llegada registrada correctamente.');
+                    break;
+
+                case 'cancelar':
+                    await cancelarCita(
+                        cita.id,
+                        'Cancelada por recepción'
+                    );
+                    setMensaje('Cita cancelada correctamente.');
+                    break;
+
+                case 'inasistencia':
+                    await marcarNoAsistio(cita.id);
+                    setMensaje('La cita fue marcada como NO ASISTIO.');
+                    break;
+
+                default:
+                    return;
+            }
+
+            setConfirmacion(null);
+            await cargarCitas();
+
+        } catch (err) {
+            setConfirmacion(null);
+            setError(err.message);
+        } finally {
+            setProcesando(false);
+        }
+    }
+
     function handleLimpiarFiltros() {
     setFecha('');
     setMensaje('');
     setError('');
 }
 
-    async function ejecutarAccion(accion, mensajeExito) {
-        setError('');
-        setMensaje('');
-
-        try {
-            await accion();
-            setMensaje(mensajeExito);
-            await cargarCitas();
-        } catch (err) {
-            setError(err.message);
+    const configuracionConfirmacion = {
+        llegada: {
+            title: 'Registrar llegada',
+            message: `¿Confirmas que ${confirmacion?.cita.paciente} ha llegado a la clínica?`,
+            confirmText: 'Registrar llegada'
+        },
+        cancelar: {
+            title: 'Cancelar cita',
+            message: `¿Estás seguro de cancelar la cita de ${confirmacion?.cita.paciente}?`,
+            confirmText: 'Sí, cancelar'
+        },
+        inasistencia: {
+            title: 'Registrar inasistencia',
+            message: `¿Confirmas que ${confirmacion?.cita.paciente} no asistió a su cita?`,
+            confirmText: 'Marcar no asistió'
         }
-    }
+    };
 
-    function handleLlegada(cita) {
-        if (!window.confirm(
-            `¿Registrar la llegada de ${cita.paciente}?`
-        )) return;
-
-        ejecutarAccion(
-            () => registrarLlegada(cita.id),
-            'Llegada registrada correctamente.'
-        );
-    }
-
-    function handleNoAsistio(cita) {
-        if (!window.confirm(
-            `¿Marcar como NO ASISTIÓ la cita de ${cita.paciente}?`
-        )) return;
-
-        ejecutarAccion(
-            () => marcarNoAsistio(cita.id),
-            'La cita fue marcada como inasistencia.'
-        );
-    }
-
-    function handleCancelar(cita) {
-        if (!window.confirm(
-            `¿Cancelar la cita de ${cita.paciente}?`
-        )) return;
-
-        ejecutarAccion(
-            () => cancelarCita(cita.id, 'Cancelada por recepción'),
-            'Cita cancelada correctamente.'
-        );
-    }
+    const configuracion = confirmacion
+        ? configuracionConfirmacion[confirmacion.tipo]
+        : null;
 
     return (
         <DashboardLayout>
@@ -142,17 +178,19 @@ function Citas() {
                 <CitasTabla
                     citas={citas}
                     cargando={cargando}
-                    onRegistrarLlegada={handleLlegada}
+                    onRegistrarLlegada={cita => solicitarConfirmacion(`llegada`,cita)}
                     onReprogramar={abrirReprogramacion}
-                    onCancelar={handleCancelar}
-                    onMarcarNoAsistio={handleNoAsistio}
+                    onCancelar={cita => solicitarConfirmacion(`cancelar`,cita)}
+                    onMarcarNoAsistio={cita => solicitarConfirmacion(`inasistencia`, cita)}
                 />
 
                 <CitaFormModal
                     open={mostrarModal}
                     onClose={() => setMostrarModal(false)}
+                    citaEditar = {citaEditar}
                     onGuardado={async () => {
                         setMostrarModal(false);
+                        setCitaEditar(null);
                         setMensaje(
                             citaEditar
                                 ? 'Cita reprogramada correctamente.'
@@ -160,7 +198,17 @@ function Citas() {
                         );
                         await cargarCitas();
                     }}
-                    citaEditar={citaEditar}
+                />
+
+                <ConfirmDialog
+                    open={Boolean(confirmacion)}
+                    title={configuracion?.title}
+                    message={configuracion?.message}
+                    confirmText={configuracion?.confirmText}
+                    cancelText="Volver"
+                    onConfirm={confirmarAccion}
+                    onCancel={cerrarConfirmacion}
+                    loading={procesando}
                 />
             </section>
         </DashboardLayout>

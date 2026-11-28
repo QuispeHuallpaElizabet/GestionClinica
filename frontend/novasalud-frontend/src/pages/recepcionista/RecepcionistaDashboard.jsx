@@ -6,8 +6,8 @@ import PageHeader from '../../components/common/PageHeader';
 import Loading from '../../components/common/Loading';
 import Button from '../../components/Button';
 
-import ResumenCitas from '../../components/recepcion/ResumenCitas';
-import ProximasCitas from '../../components/recepcion/ProximasCitas';
+import ResumenCitas from '../../components/recepcion/dashboard/ResumenCitas';
+import ProximasCitas from '../../components/recepcion/dashboard/ProximasCitas';
 
 import { listarCitas } from '../../services/citaService';
 
