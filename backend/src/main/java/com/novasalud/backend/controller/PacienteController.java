@@ -6,12 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.novasalud.backend.dto.PacienteBusquedaResponse;
 import com.novasalud.backend.dto.PacienteRegistroRequest;
@@ -34,8 +29,11 @@ public class PacienteController {
     }
 
     @PostMapping("/registro")
-    public ResponseEntity<PacienteResponse> registrar(@Valid @RequestBody PacienteRegistroRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(pacienteService.registrarPaciente(request));
+    public ResponseEntity<PacienteResponse> registrar(
+            @Valid @RequestBody PacienteRegistroRequest request) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(pacienteService.registrarPaciente(request));
     }
 
     @PostMapping("/registro-asistido")
@@ -43,23 +41,46 @@ public class PacienteController {
     public ResponseEntity<PacienteResponse> registrarAsistido(
             @Valid @RequestBody PacienteRegistroAsistidoRequest request,
             @AuthenticationPrincipal UsuarioPrincipal principal) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(pacienteService.registrarPacienteAsistido(request, principal));
+                .body(pacienteService.registrarPacienteAsistido(
+                        request, principal));
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMINISTRADOR')")
-    public ResponseEntity<PacienteResponse> crearPerfil(@Valid @RequestBody PacienteRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(pacienteService.crearPerfilClinico(request));
+    public ResponseEntity<PacienteResponse> crearPerfil(
+            @Valid @RequestBody PacienteRequest request) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(pacienteService.crearPerfilClinico(request));
     }
+
+    @GetMapping
+        @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
+        public ResponseEntity<List<PacienteBusquedaResponse>> listar(
+                @AuthenticationPrincipal UsuarioPrincipal principal) {
+
+        return ResponseEntity.ok(pacienteService.listar(principal));
+        }
 
     @GetMapping("/buscar")
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
     public ResponseEntity<List<PacienteBusquedaResponse>> buscar(
-            @RequestParam(name = "dni", required = false) String dni,
-            @RequestParam(name = "nombre", required = false) String nombre,
+            @RequestParam String busqueda,
             @AuthenticationPrincipal UsuarioPrincipal principal) {
-        return ResponseEntity.ok(pacienteService.buscar(dni, nombre, principal));
+
+        return ResponseEntity.ok(
+                pacienteService.buscar(busqueda, principal));
     }
 
+    @GetMapping("/buscar-para-cita")
+    @PreAuthorize("hasRole('RECEPCIONISTA')")
+    public ResponseEntity<List<PacienteBusquedaResponse>> buscarParaCita(
+            @RequestParam String busqueda,
+            @AuthenticationPrincipal UsuarioPrincipal principal) {
+
+        return ResponseEntity.ok(
+                pacienteService.buscarParaCita(busqueda, principal));
+    }
 }

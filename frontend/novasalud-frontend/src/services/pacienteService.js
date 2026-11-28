@@ -1,15 +1,9 @@
 import { apiFetch } from './api';
 
-export async function buscarPacientes({ dni, nombre }) {
-    const parametros = new URLSearchParams();
-
-    if (dni.trim()) {
-        parametros.append('dni', dni.trim());
-    }
-
-    if (nombre.trim()) {
-        parametros.append('nombre', nombre.trim());
-    }
+export async function buscarPacientes(busqueda) {
+    const parametros = new URLSearchParams({
+        busqueda: busqueda.trim()
+    });
 
     return apiFetch(`/pacientes/buscar?${parametros.toString()}`);
 }
@@ -21,4 +15,8 @@ export async function registrarPacienteAsistido(datosPersonales) {
             datosPersonales
         })
     });
+}
+
+export async function listarPacientes() {
+    return apiFetch('/pacientes');
 }

@@ -3,8 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
-    width: 100%;
-    color: var(--text-main);
+    min-width: 0;
 }
 
 .pacientes-page__heading {
@@ -15,10 +14,6 @@
     display: flex;
     justify-content: flex-end;
     width: 100%;
-}
-
-.pacientes-page__register .btn {
-    width: auto;
 }
 
 .pacientes-message {
@@ -37,24 +32,16 @@
     box-shadow: var(--shadow-sm);
 }
 
-.pacientes-results {
-    width: 100%;
-    padding: 24px;
-    box-sizing: border-box;
-    background: var(--color-blanco-roto);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-}
-
-.pacientes-search h2,
-.pacientes-results h2 {
+.pacientes-search h2 {
     margin: 0 0 20px;
-    font-size: 1.2rem;
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 700;
 }
 
 .pacientes-search__form {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: 18px;
 }
@@ -68,38 +55,63 @@
     width: auto;
 }
 
-.pacientes-table-container {
+.pacientes-results {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
     width: 100%;
-    overflow-x: auto;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
 }
 
-.pacientes-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
+.pacientes-results__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.pacientes-table th,
-.pacientes-table td {
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--color-gris-claro);
-    white-space: nowrap;
+.pacientes-results__header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 700;
 }
 
-.pacientes-table th {
+.pacientes-results__header p {
+    margin: 6px 0 0;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 13px;
+}
+
+.pacientes-results__count {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--color-azul-palido);
+    color: var(--color-azul);
+    font-size: 12px;
     font-weight: 600;
 }
 
-.pacientes-table td {
-    font-size: 0.9rem;
+.pacientes-results__table {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
 
-.pacientes-empty {
-    padding: 20px 0;
+.pacientes-tabla__nombre {
+    color: var(--color-azul);
+    font-weight: 600;
+}
+
+.pacientes-tabla__sin-cuenta {
     color: var(--text-muted);
-    text-align: center;
+    font-size: 0.85rem;
 }
 
 .pacientes-error {
@@ -133,23 +145,31 @@
 
 @media (max-width: 900px) {
     .pacientes-search__form {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .pacientes-search__actions {
-        grid-column: 1 / -1;
         justify-content: flex-end;
     }
 }
 
 @media (max-width: 600px) {
-    .pacientes-search__form,
-    .paciente-modal-form__grid {
-        grid-template-columns: 1fr;
+    .pacientes-search,
+    .pacientes-results {
+        padding: 18px;
     }
 
     .pacientes-search__actions,
     .paciente-modal-form__actions {
         flex-wrap: wrap;
+    }
+
+    .pacientes-results__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .paciente-modal-form__grid {
+        grid-template-columns: 1fr;
     }
 }

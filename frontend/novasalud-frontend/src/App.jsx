@@ -11,6 +11,7 @@ import PacienteDashboard from './pages/paciente/PacienteDashboard';
 import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard';
 import RegistroPaciente from './pages/RegistroPaciente';
 import Pacientes from './pages/recepcionista/Pacientes';
+import Citas from './pages/recepcionista/Citas';
 
 function App() {
     return (
@@ -66,6 +67,15 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                <Route
+                  path="/recepcionista/citas"
+                  element={
+                      <ProtectedRoute rolesPermitidos={['RECEPCIONISTA']}>
+                          <Citas />
+                      </ProtectedRoute>
+                  }
+              />
                 <Route
                   path="/recepcionista/pacientes"
                   element={

@@ -1,21 +1,17 @@
-
 import { useState } from 'react';
-
 import TextField from '../../components/TextField';
 import Button from '../../components/Button';
 
 function PacientesBuscar({ onBuscar, onLimpiar, buscando }) {
-    const [dni, setDni] = useState('');
-    const [nombre, setNombre] = useState('');
+    const [busqueda, setBusqueda] = useState('');
 
     function handleSubmit(event) {
         event.preventDefault();
-        onBuscar({ dni, nombre });
+        onBuscar({ busqueda });
     }
 
     function handleLimpiar() {
-        setDni('');
-        setNombre('');
+        setBusqueda('');
         onLimpiar();
     }
 
@@ -28,23 +24,16 @@ function PacientesBuscar({ onBuscar, onLimpiar, buscando }) {
                 onSubmit={handleSubmit}
             >
                 <TextField
-                    id="buscarDni"
-                    label="DNI"
-                    value={dni}
-                    onChange={event => setDni(event.target.value)}
-                    placeholder="Ingresar DNI"
-                />
-
-                <TextField
-                    id="buscarNombre"
-                    label="Nombre"
-                    value={nombre}
-                    onChange={event => setNombre(event.target.value)}
-                    placeholder="Ingresar nombre o apellido"
+                    id="buscarPaciente"
+                    label=""
+                    value={busqueda}
+                    onChange={e => setBusqueda(e.target.value)}
+                    placeholder="Ingresar nombre, apellido o DNI"
+                    disabled={buscando}
                 />
 
                 <div className="pacientes-search__actions">
-                    <Button type="submit" disabled={buscando}>
+                    <Button type="submit" disabled={buscando || !busqueda.trim()}>
                         {buscando ? 'Buscando...' : 'Buscar'}
                     </Button>
 
@@ -52,6 +41,7 @@ function PacientesBuscar({ onBuscar, onLimpiar, buscando }) {
                         type="button"
                         variant="secondary"
                         onClick={handleLimpiar}
+                        disabled={buscando}
                     >
                         Limpiar
                     </Button>

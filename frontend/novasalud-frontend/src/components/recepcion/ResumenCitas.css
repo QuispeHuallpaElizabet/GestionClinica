@@ -1,0 +1,77 @@
+.resumen-citas {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.resumen-citas__header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.resumen-citas__header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.resumen-citas__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.resumen-citas__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 22px 24px;
+    border: 1px solid rgba(47, 62, 60, 0.08);
+    border-radius: var(--radius-lg);
+    background: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.resumen-citas__card--total {
+    border-left: 4px solid var(--color-azul-suave);
+}
+
+.resumen-citas__card--success {
+    border-left: 4px solid #6A9D82;
+}
+
+.resumen-citas__card--warning {
+    border-left: 4px solid #D5A34F;
+}
+
+.resumen-citas__label {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.resumen-citas__number {
+    color: var(--color-azul);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.resumen-citas__description {
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .resumen-citas__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .resumen-citas__grid {
+        grid-template-columns: 1fr;
+    }
+}   

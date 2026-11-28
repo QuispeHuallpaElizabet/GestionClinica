@@ -41,8 +41,6 @@ const opcionesPorRol = {
         { label: 'Inicio', icon: <MdHome />, to: '/recepcionista', end: true },
         { label: 'Pacientes', icon: <MdPeople />, to: '/recepcionista/pacientes' },
         { label: 'Citas', icon: <MdEvent />, to: '/recepcionista/citas' },
-        { label: 'Disponibilidad', icon: <TbClockHour10Filled />, to: '/recepcionista/disponibilidad' },
-        { label: 'Agenda', icon: <TfiAgenda />, to: '/recepcionista/agenda' }
     ],
 
     MEDICO: [

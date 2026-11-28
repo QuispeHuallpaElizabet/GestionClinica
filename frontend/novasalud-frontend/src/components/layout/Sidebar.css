@@ -34,7 +34,6 @@
 
 .sidebar__role {
     display: inline-block;
-
     color: var(--text-muted);
     font-size: 0.75rem;
     text-transform: capitalize;

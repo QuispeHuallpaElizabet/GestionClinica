@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import PageHeader from '../../components/common/PageHeader';
@@ -9,7 +8,10 @@ import PacienteFormModal from './PacienteFormModal';
 import PacientesBuscar from './PacientesBuscar';
 import PacientesTabla from './PacientesTabla';
 
-import { buscarPacientes } from '../../services/pacienteService';
+import {
+    listarPacientes,
+    buscarPacientes
+} from '../../services/pacienteService';
 
 import './Pacientes.css';
 
@@ -18,44 +20,72 @@ function Pacientes() {
     const [buscando, setBuscando] = useState(false);
     const [errorBusqueda, setErrorBusqueda] = useState('');
     const [mensaje, setMensaje] = useState('');
-
     const [mostrarModal, setMostrarModal] = useState(false);
     const [hayBusqueda, setHayBusqueda] = useState(false);
 
-    async function handleBuscar({ dni, nombre }) {
-        setErrorBusqueda('');
-        setMensaje('');
+    // Cargar todos los pacientes al entrar a la página.
+    useEffect(() => {
+        cargarPacientes();
+    }, []);
 
-        if (!dni.trim() && !nombre.trim()) {
-            setErrorBusqueda('Ingresa el DNI o el nombre del paciente.');
-            return;
-        }
-
+    async function cargarPacientes() {
         setBuscando(true);
+        setErrorBusqueda('');
 
         try {
-            const resultados = await buscarPacientes({ dni, nombre });
-
+            const resultados = await listarPacientes();
             setPacientes(resultados);
-            setHayBusqueda(true);
+            setHayBusqueda(false);
         } catch (error) {
             setPacientes([]);
-            setHayBusqueda(false);
             setErrorBusqueda(error.message);
         } finally {
             setBuscando(false);
         }
     }
 
-    function handleLimpiar() {
-        setPacientes([]);
-        setHayBusqueda(false);
+    // Buscar pacientes por nombre, apellido o DNI.
+    async function handleBuscar({ busqueda }) {
         setErrorBusqueda('');
         setMensaje('');
+
+        if (!busqueda.trim()) {
+            setErrorBusqueda('Ingresa un nombre, apellido o DNI.');
+            return;
+        }
+
+        if (busqueda.trim().length < 2) {
+            setErrorBusqueda('Ingresa al menos 2 caracteres.');
+            return;
+        }
+
+        setBuscando(true);
+
+        try {
+            const resultados = await buscarPacientes(busqueda.trim());
+            setPacientes(resultados);
+            setHayBusqueda(true);
+        } catch (error) {
+            setPacientes([]);
+            setHayBusqueda(true);
+            setErrorBusqueda(error.message);
+        } finally {
+            setBuscando(false);
+        }
     }
 
-    function handlePacienteRegistrado() {
+    // Volver a mostrar todos los pacientes.
+    function handleLimpiar() {
+        setMensaje('');
+        setErrorBusqueda('');
+        cargarPacientes();
+    }
+
+    // Cerrar modal y actualizar el listado después del registro.
+    async function handlePacienteRegistrado() {
+        setMostrarModal(false);
         setMensaje('Paciente registrado correctamente.');
+        await cargarPacientes();
     }
 
     return (
@@ -65,7 +95,7 @@ function Pacientes() {
                 <div className="pacientes-page__heading">
                     <PageHeader
                         title="Gestión de pacientes"
-                        description="Busca pacientes y registra nuevos perfiles para la atención en tu sede."
+                        description="Busca pacientes con atención en tu sede y registra nuevos perfiles."
                     />
                 </div>
 
@@ -96,6 +126,7 @@ function Pacientes() {
                 <PacientesTabla
                     pacientes={pacientes}
                     hayBusqueda={hayBusqueda}
+                    cargando={buscando}
                 />
 
                 <PacienteFormModal

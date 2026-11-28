@@ -1,0 +1,127 @@
+.citas-tabla-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 24px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.citas-tabla__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.citas-tabla__header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.citas-tabla__header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.citas-tabla__count {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--color-azul-palido);
+    color: var(--color-azul);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.citas-tabla__contenido {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.citas-tabla__hora {
+    color: var(--color-azul);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.citas-tabla__llegada {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.citas-tabla__punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.citas-tabla__llegada--registrada {
+    color: #477B5D;
+}
+
+.citas-tabla__llegada--pendiente {
+    color: #A77B35;
+}
+
+.citas-tabla__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 190px;
+}
+
+.citas-tabla__acciones button {
+    padding: 7px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-azul-palido);
+    color: var(--color-azul);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.citas-tabla__acciones button:hover {
+    background: var(--color-verde-menta);
+}
+
+.citas-tabla__acciones .citas-tabla__accion--danger {
+    background: #f8e4e1;
+    color: #963f35;
+}
+
+.citas-tabla__acciones .citas-tabla__accion--danger:hover {
+    background: #f0cbc5;
+}
+
+.citas-tabla__acciones .citas-tabla__accion--warning {
+    background: #f8efd9;
+    color: #80601e;
+}
+
+.citas-tabla__acciones .citas-tabla__accion--warning:hover {
+    background: #f0dfb5;
+}
+
+@media (max-width: 768px) {
+    .citas-tabla-container {
+        padding: 18px;
+    }
+
+    .citas-tabla__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

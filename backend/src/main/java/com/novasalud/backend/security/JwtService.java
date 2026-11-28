@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtService {
 
-    public static final Duration ACCESS_TOKEN_LIFETIME = Duration.ofMinutes(15);
+    public static final Duration ACCESS_TOKEN_LIFETIME = Duration.ofHours(2);
     private static final String ISSUER = "novasalud";
 
     private final JwtEncoder jwtEncoder;

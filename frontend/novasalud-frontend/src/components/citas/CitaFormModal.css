@@ -1,0 +1,164 @@
+.cita-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cita-form__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cita-form__section h3 {
+    margin: 0;
+    color: var(--color-azul);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Buscador de paciente */
+.cita-form__search {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.cita-form__search .text-field {
+    flex: 1;
+}
+
+.cita-form__btn-buscar {
+    width: auto !important;
+    min-width: 110px;
+    padding: 14px 20px !important;
+}
+
+/* Grilla para Sede, Especialidad, Fecha y Horario */
+.cita-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Mensajes y estados */
+.cita-form__success {
+    margin: 0;
+    color: #28613d;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.cita-form__message {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.cita-form__patient {
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--color-azul-palido);
+    border-radius: var(--radius-md);
+    color: var(--color-azul);
+    font-size: 0.95rem;
+}
+
+.cita-form__hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.cita-form__error {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: #f8e6e6;
+    color: #9b3838;
+    font-size: 0.9rem;
+}
+
+.cita-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.cita-form__actions .btn {
+    width: auto;
+    min-width: 140px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cita-form__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cita-form__search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cita-form__btn-buscar {
+        width: 100% !important;
+    }
+
+    .cita-form__actions {
+        flex-direction: column-reverse;
+    }
+
+    .cita-form__actions .btn {
+        width: 100%;
+    }
+}
+
+.cita-form__autocomplete {
+    position: relative;
+    width: 100%;
+}
+
+.cita-form__suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 220px;
+    overflow-y: auto;
+    background: var(--color-blanco-roto);
+    border: 1px solid var(--color-gris-claro);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.cita-form__suggestion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 1px solid var(--color-gris-claro);
+    background: transparent;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+}
+
+.cita-form__suggestion:last-child {
+    border-bottom: none;
+}
+
+.cita-form__suggestion:hover {
+    background: var(--color-azul-palido);
+}
+
+.cita-form__suggestion span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

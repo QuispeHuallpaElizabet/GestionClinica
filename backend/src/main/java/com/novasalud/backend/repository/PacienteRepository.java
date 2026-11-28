@@ -1,3 +1,4 @@
+
 package com.novasalud.backend.repository;
 
 import java.util.List;
@@ -12,24 +13,32 @@ import org.springframework.data.repository.query.Param;
 
 import com.novasalud.backend.entity.Paciente;
 
-public interface PacienteRepository extends JpaRepository<Paciente,Long> {
-    Optional<Paciente> findByUsuarioId(Long usuarioId);
-    Optional<Paciente> findByNumeroHistorialClinica(String numeroHistorialClinica);
-    boolean existsByDni(String dni);
-    boolean existsByCorreoIgnoreCase(String correo);
-    boolean existsByCorreoIgnoreCaseAndIdNot(String correo, Long id);
+public interface PacienteRepository extends JpaRepository<Paciente, Long> {
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select p from Paciente p where p.id = :id")
-    Optional<Paciente> findByIdForUpdate(@Param("id") Long id);
+     Optional<Paciente> findByUsuarioId(Long usuarioId);
 
-    @Query("select p from Paciente p left join fetch p.usuario u "
-         + "where lower(coalesce(p.dni, u.dni)) = lower(:dni)")
-    Optional<Paciente> buscarPorDni(@Param("dni") String dni);
+     Optional<Paciente> findByNumeroHistorialClinica(String numeroHistorialClinica);
 
-    @Query("select p from Paciente p left join fetch p.usuario u "
-         + "where lower(concat(coalesce(p.nombres, u.nombres), ' ', "
-         + "coalesce(p.apellidos, u.apellidos))) like lower(concat('%', :nombre, '%')) "
-         + "order by coalesce(p.apellidos, u.apellidos), coalesce(p.nombres, u.nombres)")
-    List<Paciente> buscarPorNombre(@Param("nombre") String nombre);
-} 
+     boolean existsByDni(String dni);
+
+     boolean existsByCorreoIgnoreCase(String correo);
+
+     boolean existsByCorreoIgnoreCaseAndIdNot(String correo, Long id);
+
+     @Lock(LockModeType.PESSIMISTIC_WRITE)
+     @Query("select p from Paciente p where p.id = :id")
+     Optional<Paciente> findByIdForUpdate(@Param("id") Long id);
+
+     @Query("select p from Paciente p left join fetch p.usuario u "
+          + "where lower(coalesce(p.dni, u.dni)) = lower(:dni)")
+     Optional<Paciente> buscarPorDni(@Param("dni") String dni);
+
+     @Query("select p from Paciente p left join fetch p.usuario u "
+          + "where lower(coalesce(p.dni, u.dni)) like lower(concat('%', :texto, '%')) "
+          + "or lower(concat(coalesce(p.nombres, u.nombres), ' ', "
+          + "coalesce(p.apellidos, u.apellidos))) "
+          + "like lower(concat('%', :texto, '%')) "
+          + "order by coalesce(p.apellidos, u.apellidos), "
+          + "coalesce(p.nombres, u.nombres)")
+     List<Paciente> buscarPorTexto(@Param("texto") String texto);
+}

@@ -10,7 +10,11 @@ function TextField({
     placeholder = '',
     autoComplete = 'off',
     disabled = false,
+    multiline = false,
+    rows = 3,          
 }) {
+    const InputElement = multiline ? 'textarea' : 'input';
+
     return (
         <div className="text-field">
             {label && (
@@ -19,16 +23,18 @@ function TextField({
                 </label>
             )}
 
-            <input
+            <InputElement
                 id={id}
                 name={name}
-                type={type}
+                type={multiline ? undefined : type}
                 className="text-field__input"
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}
                 autoComplete={autoComplete}
                 disabled={disabled}
+                rows={multiline ? rows : undefined}
+                style={multiline ? { resize: 'vertical', fontFamily: 'inherit' } : {}}
             />
         </div>
     );

@@ -150,41 +150,50 @@ public class PacienteService {
         return toResponse(paciente);
     }
 
-   
+    
     @Transactional(readOnly = true)
-    public List<PacienteBusquedaResponse> buscar(String dni, String nombre, UsuarioPrincipal principal) {
-        String dniLimpio = (dni == null) ? "" : dni.trim();
-        String nombreLimpio = (nombre == null) ? "" : nombre.trim();
+    public List<PacienteBusquedaResponse> listar(UsuarioPrincipal principal) {
 
-        boolean hayDni = !dniLimpio.isEmpty();
-        boolean hayNombre = !nombreLimpio.isEmpty();
+        return pacienteRepository.findAll().stream()
+                .filter(paciente ->
+                        autorizacionService.puedeLeerPaciente(paciente, principal))
+                .map(this::toBusquedaResponse)
+                .toList();
+    }
+    
+    @Transactional(readOnly = true)
+    public List<PacienteBusquedaResponse> buscar(
+            String busqueda, UsuarioPrincipal principal) {
 
-        if (!hayDni && !hayNombre) {
-            throw new BusinessRuleException("Debe indicar el DNI o el nombre del paciente a buscar");
+        String texto = busqueda == null ? "" : busqueda.trim();
+
+        if (texto.length() < 2) {
+            throw new BusinessRuleException(
+                    "Ingresa al menos 2 caracteres para buscar");
         }
 
-        List<Paciente> resultado;
+        return pacienteRepository.buscarPorTexto(texto).stream()
+                .filter(paciente ->
+                        autorizacionService.puedeLeerPaciente(paciente, principal))
+                .map(this::toBusquedaResponse)
+                .toList();
+    }
 
-        if (hayDni) {
-            if (!dniLimpio.matches("\\d{8}")) {
-                throw new BusinessRuleException("El DNI debe tener exactamente 8 dígitos");
-            }
-            resultado = pacienteRepository.buscarPorDni(dniLimpio)
-                    .map(p -> List.of(p))
-                    .orElse(List.of());
+    @Transactional(readOnly = true)
+    public List<PacienteBusquedaResponse> buscarParaCita(
+            String busqueda, UsuarioPrincipal principal) {
 
-            if (hayNombre) {
-                String filtro = nombreLimpio.toLowerCase();
-                resultado = resultado.stream()
-                        .filter(p -> nombreCompleto(p).toLowerCase().contains(filtro))
-                        .toList();
-            }
-        } else {
-            resultado = pacienteRepository.buscarPorNombre(nombreLimpio);
+        // Comprueba que sea recepcionista y tenga una sede válida.
+        autorizacionService.sedeDeRecepcionista(principal);
+
+        String texto = busqueda == null ? "" : busqueda.trim();
+
+        if (texto.length() < 2) {
+            throw new BusinessRuleException(
+                    "Ingresa al menos 2 caracteres para buscar");
         }
 
-        return resultado.stream()
-                .filter(paciente -> autorizacionService.puedeLeerPaciente(paciente, principal))
+        return pacienteRepository.buscarPorTexto(texto).stream()
                 .map(this::toBusquedaResponse)
                 .toList();
     }
