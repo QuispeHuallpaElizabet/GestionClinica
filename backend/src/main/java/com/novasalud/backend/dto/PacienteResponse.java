@@ -10,8 +10,5 @@ public record PacienteResponse(
         String dni,
         String telefono,
         String correo,
-        LocalDate fechaNacimiento,
-        String numeroHistorialClinica,
-        String grupoSanguineo,
-        String contactoEmergencia) {
+        LocalDate fechaNacimiento) {
 }

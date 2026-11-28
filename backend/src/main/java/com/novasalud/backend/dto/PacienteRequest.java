@@ -6,11 +6,13 @@ package com.novasalud.backend.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class PacienteRequest {
 
     @NotNull(message = "El ID del usuario es obligatorio")
+    @Positive(message = "El ID del usuario debe ser positivo")
     private Long usuarioId;
 
     @NotBlank(message = "El número de historial clínico es obligatorio")
@@ -29,7 +31,7 @@ public class PacienteRequest {
         this.usuarioId = usuarioId;
         this.numeroHistorialClinica = numeroHistorialClinica;
         this.grupoSanguineo = grupoSanguineo;
-        this.contactoEmergencia = contactoEmergencia;
+        this.contactoEmergencia = normalizarContactoEmergencia(contactoEmergencia);
     }
 
     public Long getUsuarioId() { return usuarioId; }
@@ -42,5 +44,13 @@ public class PacienteRequest {
     public void setGrupoSanguineo(String grupoSanguineo) { this.grupoSanguineo = grupoSanguineo; }
 
     public String getContactoEmergencia() { return contactoEmergencia; }
-    public void setContactoEmergencia(String contactoEmergencia) { this.contactoEmergencia = contactoEmergencia; }
+    public void setContactoEmergencia(String contactoEmergencia) {
+        this.contactoEmergencia = normalizarContactoEmergencia(contactoEmergencia);
+    }
+
+    private static String normalizarContactoEmergencia(String contactoEmergencia) {
+        return contactoEmergencia == null || contactoEmergencia.isBlank()
+                ? null
+                : contactoEmergencia.trim();
+    }
 }

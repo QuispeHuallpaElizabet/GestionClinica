@@ -1,0 +1,10 @@
+.dashboard-layout {
+    min-height: 100vh;
+    background-color: var(--color-blanco-roto);
+}
+
+.dashboard-layout__content {
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 36px;
+}

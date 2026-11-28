@@ -1,0 +1,78 @@
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 20px;
+
+    background-color: #ffffff;
+    border-right: 1px solid var(--color-gris-claro);
+
+    z-index: 100;
+}
+
+.sidebar__header {
+    padding: 0 8px 28px;
+    border-bottom: 1px solid var(--color-gris-claro);
+}
+
+.sidebar__brand {
+    margin: 0 0 8px;
+
+    color: var(--color-azul-suave);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.sidebar__role {
+    display: inline-block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.sidebar__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 1;
+    min-height: 0;
+
+    padding-top: 24px;
+    overflow-y: auto;
+}
+
+.sidebar__footer {
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-gris-claro);
+}
+
+.sidebar__logout {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: transparent !important;
+    color: #b42318 !important;
+    border: 1px solid #fecdca !important;
+
+    box-shadow: none !important;
+}
+
+.sidebar__logout:hover:not(:disabled) {
+    background-color: #fef3f2 !important;
+}

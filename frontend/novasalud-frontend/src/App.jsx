@@ -1,0 +1,95 @@
+
+import { AuthProvider } from './context/AuthContext';
+import { Routes, Route, Navigate } from 'react-router-dom';
+
+import Login from './pages/Login';
+import ProtectedRoute from './components/ProtectedRoute';
+import CambioContrasena from './pages/CambioContrasena';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import MedicoDashboard from './pages/medico/MedicoDashboard';
+import PacienteDashboard from './pages/paciente/PacienteDashboard';
+import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard';
+import RegistroPaciente from './pages/RegistroPaciente';
+import Pacientes from './pages/recepcionista/Pacientes';
+import Citas from './pages/recepcionista/Citas';
+
+function App() {
+    return (
+        <AuthProvider>
+            <Routes>
+                {/* Página pública */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<RegistroPaciente />} />
+                <Route path="/cambiar-contrasena"
+                element={
+                    <ProtectedRoute soloCambioContrasena>
+                        <CambioContrasena />
+                    </ProtectedRoute>
+                }
+            />
+
+                {/* Panel de administrador */}
+                <Route
+                    path="/admin"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['ADMINISTRADOR']}>
+                            <AdminDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Panel médico */}
+                <Route
+                    path="/medico"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['MEDICO']}>
+                            <MedicoDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Panel del paciente */}
+                <Route
+                    path="/paciente"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['PACIENTE']}>
+                            <PacienteDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* Panel de recepción */}
+                <Route
+                    path="/recepcionista"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['RECEPCIONISTA']}>
+                            <RecepcionistaDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                  path="/recepcionista/citas"
+                  element={
+                      <ProtectedRoute rolesPermitidos={['RECEPCIONISTA']}>
+                          <Citas />
+                      </ProtectedRoute>
+                  }
+              />
+                <Route
+                  path="/recepcionista/pacientes"
+                  element={
+                      <ProtectedRoute rolesPermitidos={['RECEPCIONISTA']}>
+                          <Pacientes />
+                      </ProtectedRoute>
+                  }
+              />
+
+                {/* Ruta desconocida */}
+                <Route path="*" element={<Navigate to="/login" replace />} />
+            </Routes>
+        </AuthProvider>
+    );
+}
+
+export default App;

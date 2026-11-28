@@ -34,22 +34,22 @@ public class Cita {
     private Long idCita;
 
     @NotNull(message = "El paciente es obligatorio")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_paciente", nullable = false)
     private Paciente paciente;
 
     @NotNull(message = "El médico es obligatorio")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_medico", nullable = false)
     private Medico medico;
 
     @NotNull(message = "La especialidad es obligatoria")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_especialidad", nullable = false)
     private Especialidad especialidad;
 
     @NotNull(message = "La sede es obligatoria")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_sede", nullable = false)
     private Sede sede;
 
@@ -61,10 +61,13 @@ public class Cita {
     @Column(name = "hora_cita", nullable = false)
     private LocalTime horaCita;
 
+    @Column(name = "fecha_hora_llegada")
+    private LocalDateTime fechaHoraLlegada;
+
     @NotNull(message = "El estado de la cita es obligatorio")
     @Enumerated (EnumType.STRING)
     @Column(name = "estado_cita", nullable = false, length = 20)
-    private EstadoCita estadoCita = EstadoCita.PENDIENTE;
+    private EstadoCita estadoCita = EstadoCita.CONFIRMADA;
 
     @NotBlank(message = "El motivo de la cita es obligatorio")
     @Size(max = 500, message = "El motivo no debe exceder 500 caracteres")
@@ -112,6 +115,11 @@ public class Cita {
 
     public LocalTime getHoraCita() { return horaCita; }
     public void setHoraCita(LocalTime horaCita) { this.horaCita = horaCita; }
+
+    public LocalDateTime getFechaHoraLlegada() { return fechaHoraLlegada; }
+    public void setFechaHoraLlegada(LocalDateTime fechaHoraLlegada) {
+        this.fechaHoraLlegada = fechaHoraLlegada;
+    }
 
     public EstadoCita getEstadoCita() { return estadoCita; }
     public void setEstadoCita(EstadoCita estadoCita) { this.estadoCita = estadoCita; }

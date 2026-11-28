@@ -1,0 +1,23 @@
+.confirm-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.confirm-dialog__message {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.confirm-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.confirm-dialog__actions .btn {
+    width: auto;
+    min-width: 110px;
+}

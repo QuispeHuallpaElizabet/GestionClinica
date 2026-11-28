@@ -3,6 +3,7 @@ package com.novasalud.backend.entity;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.novasalud.backend.enums.EstadoGenerico;
@@ -15,6 +16,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -52,9 +55,11 @@ public class Usuario {
 
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo no tiene un formato válido")
+    @Size(max = 255, message = "El correo no debe exceder 255 caracteres")
     @Column(nullable = false, unique = true, length = 255)
     private String correo;
 
+    @NotNull(message = "El estado es obligatorio")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EstadoGenerico estado = EstadoGenerico.ACTIVO;
@@ -64,6 +69,9 @@ public class Usuario {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false)
     private String contrasena;
+
+    @Column(name = "cambio_contrasena_obligatorio", nullable = false)
+    private boolean cambioContrasenaObligatorio;
 
     @NotNull(message = "La fecha de nacimiento es obligatoria")
     @Past(message = "La fecha de nacimiento debe ser anterior a hoy")
@@ -81,7 +89,7 @@ public class Usuario {
         this.apellidos = apellidos;
         this.dni = dni;
         this.telefono = telefono;
-        this.correo = correo;
+        this.correo = normalizarCorreo(correo);
         this.estado = estado;
         this.contrasena = contrasena;
         this.fechaNacimiento = fechaNacimiento;
@@ -103,7 +111,7 @@ public class Usuario {
     public void setTelefono(String telefono) { this.telefono = telefono; }
 
     public String getCorreo() { return correo; }
-    public void setCorreo(String correo) { this.correo = correo; }
+    public void setCorreo(String correo) { this.correo = normalizarCorreo(correo); }
 
     public EstadoGenerico getEstado() { return estado; }
     public void setEstado(EstadoGenerico estado) { this.estado = estado; }
@@ -111,9 +119,24 @@ public class Usuario {
     public String getContrasena() { return contrasena; }
     public void setContrasena(String contrasena) { this.contrasena = contrasena; }
 
+    public boolean isCambioContrasenaObligatorio() { return cambioContrasenaObligatorio; }
+    public void setCambioContrasenaObligatorio(boolean cambioContrasenaObligatorio) {
+        this.cambioContrasenaObligatorio = cambioContrasenaObligatorio;
+    }
+
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
     public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
 
     public List<UsuarioRol> getUsuarioRoles() { return usuarioRoles; }
     public void setUsuarioRoles(List<UsuarioRol> usuarioRoles) { this.usuarioRoles = usuarioRoles; }
+
+    @PrePersist
+    @PreUpdate
+    private void normalizarCorreoParaPersistencia() {
+        correo = normalizarCorreo(correo);
+    }
+
+    private static String normalizarCorreo(String correo) {
+        return correo == null ? null : correo.trim().toLowerCase(Locale.ROOT);
+    }
 }

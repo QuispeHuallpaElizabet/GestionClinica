@@ -1,0 +1,44 @@
+.data-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-gris-claro);
+    border-radius: var(--radius-md);
+    background: var(--color-blanco-roto);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead {
+    background: var(--color-azul-palido);
+}
+
+.data-table th {
+    padding: 15px 18px;
+    color: var(--color-azul);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 15px 18px;
+    border-top: 1px solid var(--color-gris-claro);
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(189, 219, 209, 0.18);
+}
+
+.data-table__cell--center {
+    text-align: center;
+}
+
+.data-table__cell--right {
+    text-align: right;
+}

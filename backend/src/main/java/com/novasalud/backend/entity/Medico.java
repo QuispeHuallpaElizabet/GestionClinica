@@ -26,16 +26,18 @@ public class Medico {
     private Long id;
 
     @NotNull(message = "El usuario es obligatorio")
-    @OneToOne (fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn (name="usuario_id", nullable = false, unique = true)
     private Usuario usuario;
 
-    @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn (name = "especialidad_id")
+    @NotNull(message = "La especialidad es obligatoria")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "especialidad_id", nullable = false)
     private Especialidad especialidad;
 
-    @OneToOne (fetch = FetchType.LAZY)
-    @JoinColumn (name="sede_id")
+    @NotNull(message = "La sede es obligatoria")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sede_id", nullable = false)
     private Sede sede;
 
     @NotBlank(message = "El número de colegiatura es obligatorio")
@@ -43,6 +45,7 @@ public class Medico {
     @Column (name = "numero_colegiatura", nullable = false, unique = true, length = 20)
     private String  numeroColegiatura;
 
+    @NotNull(message = "El estado es obligatorio")
     @Enumerated(EnumType.STRING)
     @Column(name = "estado", nullable = false, length = 20)
     private EstadoGenerico estado = EstadoGenerico.ACTIVO;

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.novasalud.backend.dto.RolRequest;
 import com.novasalud.backend.dto.RolResponse;
 import com.novasalud.backend.entity.Rol;
+import com.novasalud.backend.exception.BusinessRuleException;
 import com.novasalud.backend.repository.RolRepository;
 
 @Service
@@ -26,7 +27,7 @@ public class RolService {
     public RolResponse crear(RolRequest request) {
         String nombre = request.getNombre().trim().toUpperCase();
         if (rolRepository.findByNombre(nombre).isPresent()) {
-            throw new RuntimeException("Ya existe un rol con el nombre " + nombre);
+            throw new BusinessRuleException("Ya existe un rol con el nombre " + nombre);
         }
         return respuesta(rolRepository.save(new Rol(nombre)));
     }

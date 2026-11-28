@@ -1,0 +1,76 @@
+
+.proximas-citas {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    background-color: var(--color-blanco-roto);
+}
+
+.proximas-citas__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.proximas-citas__header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.proximas-citas__header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.proximas-citas__table {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-blanco-roto);
+}
+
+.proximas-citas__hora {
+    color: var(--color-azul);
+    font-weight: 700;
+}
+
+.proximas-citas__llegada {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.proximas-citas__punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.proximas-citas__llegada--si {
+    color: #477B5D;
+}
+
+.proximas-citas__llegada--pendiente {
+    color: #A77B35;
+}
+
+.proximas-citas__note {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .proximas-citas__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

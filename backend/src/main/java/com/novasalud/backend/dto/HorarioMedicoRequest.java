@@ -7,10 +7,12 @@ import java.time.LocalTime;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class HorarioMedicoRequest {
 
     @NotNull(message = "El ID del médico es obligatorio")
+    @Positive(message = "El ID del médico debe ser positivo")
     private Long medicoId;
 
     @NotNull(message = "El día de la semana es obligatorio")

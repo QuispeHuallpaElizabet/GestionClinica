@@ -20,7 +20,7 @@ public record CitaResponse(
         LocalDate fechaCita,
         LocalTime horaCita,
         EstadoCita estado,
-        String motivoCita,
+        LocalDateTime fechaHoraLlegada,
         LocalDateTime fechaCreacion,
         LocalDateTime fechaActualizacion) {
 }

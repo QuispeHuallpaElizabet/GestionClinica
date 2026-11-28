@@ -32,6 +32,7 @@ public class DatosPersonalesRequest {
 
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo no tiene un formato válido")
+    @Size(max = 255, message = "El correo no debe exceder 255 caracteres")
     private String correo;
 
     @NotNull(message = "La fecha de nacimiento es obligatoria")
