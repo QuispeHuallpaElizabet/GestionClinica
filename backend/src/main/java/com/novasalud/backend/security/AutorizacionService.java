@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.novasalud.backend.entity.Cita;
 import com.novasalud.backend.entity.Medico;
 import com.novasalud.backend.entity.Paciente;
-import com.novasalud.backend.entity.Recepcionista;
 import com.novasalud.backend.enums.EstadoGenerico;
 import com.novasalud.backend.repository.CitaRepository;
 import com.novasalud.backend.repository.MedicoRepository;

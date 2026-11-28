@@ -1,0 +1,41 @@
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background-color: var(--color-azul-palido);
+    color: var(--color-azul-suave);
+}
+
+.sidebar-item--active {
+    background-color: var(--color-azul-palido);
+    color: var(--color-azul-suave);
+    font-weight: 600;
+}
+
+.sidebar-item__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.sidebar-item__label {
+    white-space: nowrap;
+}

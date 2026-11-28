@@ -1,11 +1,11 @@
 /**
  * Contexto de autenticación.
- * Mantiene el estado global de la sesión del usuario, incluyendo
- * sus datos y JWT. Permite iniciar y cerrar sesión desde cualquier
- * componente de la aplicación.
+ * Mantiene el estado global de la sesión, el JWT, los datos
+ * del usuario y el estado de cambio obligatorio de contraseña.
  */
 import { createContext, useContext, useState } from 'react';
 import { iniciarSesion } from '../services/authService';
+import { apiFetch } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -19,14 +19,34 @@ export function AuthProvider({ children }) {
         return sessionStorage.getItem('token');
     });
 
+    const [requiereCambioContrasena, setRequiereCambioContrasena] = useState(
+        () => sessionStorage.getItem('requiereCambioContrasena') === 'true'
+    );
+
     async function login(credenciales) {
         const respuesta = await iniciarSesion(credenciales);
 
         sessionStorage.setItem('token', respuesta.accessToken);
         sessionStorage.setItem('usuario', JSON.stringify(respuesta.usuario));
+        sessionStorage.setItem(
+            'requiereCambioContrasena',
+            String(respuesta.requiereCambioContrasena)
+        );
 
         setToken(respuesta.accessToken);
         setUsuario(respuesta.usuario);
+        setRequiereCambioContrasena(respuesta.requiereCambioContrasena);
+
+        return respuesta;
+    }
+
+    async function cambiarContrasena(nuevaContrasena) {
+        const respuesta = await apiFetch('/auth/cambiar-contrasena', {
+            method: 'POST',
+            body: JSON.stringify({ nuevaContrasena })
+        });
+
+        logout();
 
         return respuesta;
     }
@@ -34,9 +54,11 @@ export function AuthProvider({ children }) {
     function logout() {
         sessionStorage.removeItem('token');
         sessionStorage.removeItem('usuario');
+        sessionStorage.removeItem('requiereCambioContrasena');
 
         setToken(null);
         setUsuario(null);
+        setRequiereCambioContrasena(false);
     }
 
     const autenticado = Boolean(token && usuario);
@@ -47,8 +69,10 @@ export function AuthProvider({ children }) {
                 usuario,
                 token,
                 autenticado,
+                requiereCambioContrasena,
                 login,
-                logout
+                logout,
+                cambiarContrasena
             }}
         >
             {children}

@@ -37,7 +37,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 @EnableMethodSecurity
-public class SecurityConfiguration {
+public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() {
