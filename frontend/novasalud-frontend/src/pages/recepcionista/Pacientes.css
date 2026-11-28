@@ -1,0 +1,155 @@
+
+.pacientes-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    color: var(--text-main);
+}
+
+.pacientes-page__heading {
+    width: 100%;
+}
+
+.pacientes-page__register {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.pacientes-page__register .btn {
+    width: auto;
+}
+
+.pacientes-message {
+    padding: 14px 18px;
+    color: #24613e;
+    background: #e4f3e9;
+    border-radius: var(--radius-md);
+}
+
+.pacientes-search {
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-blanco-roto);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.pacientes-results {
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-blanco-roto);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.pacientes-search h2,
+.pacientes-results h2 {
+    margin: 0 0 20px;
+    font-size: 1.2rem;
+}
+
+.pacientes-search__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 18px;
+}
+
+.pacientes-search__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pacientes-search__actions .btn {
+    width: auto;
+}
+
+.pacientes-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pacientes-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pacientes-table th,
+.pacientes-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--color-gris-claro);
+    white-space: nowrap;
+}
+
+.pacientes-table th {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pacientes-table td {
+    font-size: 0.9rem;
+}
+
+.pacientes-empty {
+    padding: 20px 0;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.pacientes-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.paciente-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.paciente-modal-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.paciente-modal-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.paciente-modal-form__actions .btn {
+    width: auto;
+    min-width: 130px;
+}
+
+@media (max-width: 900px) {
+    .pacientes-search__form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pacientes-search__actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 600px) {
+    .pacientes-search__form,
+    .paciente-modal-form__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pacientes-search__actions,
+    .paciente-modal-form__actions {
+        flex-wrap: wrap;
+    }
+}

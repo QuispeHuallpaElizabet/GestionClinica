@@ -1,0 +1,27 @@
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-field__label {
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-field__required {
+    margin-left: 4px;
+    color: #b54747;
+}
+
+.form-field__error {
+    color: #b54747;
+    font-size: 0.8rem;
+}
+
+.form-field__hint {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}

@@ -10,23 +10,32 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    }
+}
 
-    .btn--primary {
+.btn--primary {
     color: var(--color-blanco-roto);
     background: var(--color-azul-suave);
-    }
+}
 
-    .btn--primary:hover:not(:disabled) {
-    background: var(--color-azul); /* Se oscurece un poco al pasar el mouse */
+.btn--primary:hover:not(:disabled) {
+    background: var(--color-azul);
     box-shadow: 0 6px 20px rgba(75, 99, 96, 0.25);
-    }
+}
 
-    .btn--primary:active:not(:disabled) {
+.btn--primary:active:not(:disabled) {
     transform: translateY(1px);
-    }
+}
 
-    .btn:disabled {
+.btn--secondary {
+    color: var(--color-azul);
+    background: var(--color-gris-claro);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: var(--color-verde-menta);
+}
+
+.btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }

@@ -5,7 +5,7 @@ import PasswordInput from '../components/PasswordInput';
 import Button from '../components/Button';
 import { useAuth } from '../context/AuthContext';
 import './Login.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 function Login() {
     const navigate = useNavigate();
@@ -118,7 +118,12 @@ function Login() {
                         {cargando ? 'Ingresando...' : 'Iniciar sesión'}
                     </Button>
 
+                    <p className="registro-card__login">
+                        ¿No tienes una cuenta? <Link to="/registro">Regístrate</Link>
+                    </p>
+
                 </form>
+                
             </main>
         </div>
     );

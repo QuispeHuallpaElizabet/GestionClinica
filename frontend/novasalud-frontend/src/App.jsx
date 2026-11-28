@@ -9,6 +9,8 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import MedicoDashboard from './pages/medico/MedicoDashboard';
 import PacienteDashboard from './pages/paciente/PacienteDashboard';
 import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard';
+import RegistroPaciente from './pages/RegistroPaciente';
+import Pacientes from './pages/recepcionista/Pacientes';
 
 function App() {
     return (
@@ -16,6 +18,7 @@ function App() {
             <Routes>
                 {/* Página pública */}
                 <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<RegistroPaciente />} />
                 <Route path="/cambiar-contrasena"
                 element={
                     <ProtectedRoute soloCambioContrasena>
@@ -63,6 +66,14 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+                <Route
+                  path="/recepcionista/pacientes"
+                  element={
+                      <ProtectedRoute rolesPermitidos={['RECEPCIONISTA']}>
+                          <Pacientes />
+                      </ProtectedRoute>
+                  }
+              />
 
                 {/* Ruta desconocida */}
                 <Route path="*" element={<Navigate to="/login" replace />} />

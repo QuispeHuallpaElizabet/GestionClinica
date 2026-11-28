@@ -1,0 +1,117 @@
+.registro-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background-color: var(--color-blanco-roto);
+    background-image:
+        radial-gradient(at 0% 0%, var(--color-azul-palido) 0%, transparent 50%),
+        radial-gradient(at 100% 0%, var(--color-azul-cielo) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, var(--color-verde-menta) 0%, transparent 50%),
+        radial-gradient(at 0% 100%, var(--color-gris-claro) 0%, transparent 50%);
+}
+
+.registro-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 24px 64px rgba(47, 62, 60, 0.06),
+        0 4px 16px rgba(47, 62, 60, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.registro-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.registro-card__title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-azul-suave);
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.registro-card__subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.registro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.registro-form__section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.registro-form__section h2 {
+    margin: 0;
+    color: var(--color-azul-suave);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.registro-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.875rem;
+}
+
+.registro-success {
+    padding: 14px;
+    border-radius: 10px;
+    background-color: #ecfdf3;
+    color: #26734d;
+    font-size: 0.9rem;
+}
+
+.registro-success p {
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.registro-success a {
+    color: #26734d;
+    font-weight: 600;
+}
+
+.registro-card__login {
+    margin: 24px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.registro-card__login a {
+    color: var(--color-azul-suave);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .registro-page {
+        padding: 16px;
+    }
+
+    .registro-card {
+        padding: 36px 24px;
+        border-radius: 16px;
+    }
+}

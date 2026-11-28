@@ -1,0 +1,37 @@
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-badge--activo,
+.status-badge--atendida {
+    background: #d9eee2;
+    color: #286342;
+}
+
+.status-badge--inactivo,
+.status-badge--cancelada {
+    background: #f1e1e1;
+    color: #914343;
+}
+
+.status-badge--confirmada {
+    background: var(--color-azul-palido);
+    color: var(--color-azul);
+}
+
+.status-badge--no_asistio {
+    background: #f5e8d3;
+    color: #8a5b1d;
+}
+
+.status-badge--pendiente {
+    background: #eee9d5;
+    color: #77652d;
+}

@@ -46,7 +46,7 @@
     margin: 0;
     font-size: 1rem;
     color: var(--text-muted);
-    text-align: left;
+    text-align: center;
     }
 
     .login-form {

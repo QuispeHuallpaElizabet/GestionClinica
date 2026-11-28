@@ -3,6 +3,8 @@
  * Gestiona las peticiones públicas relacionadas con el inicio de sesión
  * y se comunica con los endpoints de autenticación del backend.
  */
+import { apiFetch } from './api';
+
 const API_URL = "http://localhost:8081/api";
 
 export async function iniciarSesion(credenciales) {
@@ -23,4 +25,11 @@ export async function iniciarSesion(credenciales) {
     }
 
     return datos;
+}
+
+export async function registrarPaciente(datos) {
+    return apiFetch('/pacientes/registro', {
+        method: 'POST',
+        body: JSON.stringify(datos)
+    });
 }
