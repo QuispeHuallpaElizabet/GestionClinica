@@ -12,6 +12,8 @@ import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard
 import RegistroPaciente from './pages/RegistroPaciente';
 import Pacientes from './pages/recepcionista/Pacientes';
 import Citas from './pages/recepcionista/Citas';
+import Agenda from './pages/medico/Agenda';
+import MedicoCitas from './pages/medico/Citas';
 
 function App() {
     return (
@@ -44,6 +46,22 @@ function App() {
                     element={
                         <ProtectedRoute rolesPermitidos={['MEDICO']}>
                             <MedicoDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/medico/agenda"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['MEDICO']}>
+                            <Agenda />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/medico/citas"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['MEDICO']}>
+                            <MedicoCitas />
                         </ProtectedRoute>
                     }
                 />

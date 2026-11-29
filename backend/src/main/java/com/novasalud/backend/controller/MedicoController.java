@@ -49,6 +49,12 @@ public class MedicoController {
         return medicoService.listar(principal);
     }
 
+    @GetMapping("/yo")
+    @PreAuthorize("hasRole('MEDICO')")
+    public MedicoResponse obtenerMedicoAutenticado(@AuthenticationPrincipal UsuarioPrincipal principal) {
+        return medicoService.obtenerDelUsuarioAutenticado(principal);
+    }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO')")
     public MedicoResponse obtener(@PathVariable Long id, @AuthenticationPrincipal UsuarioPrincipal principal) {
