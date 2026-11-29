@@ -22,11 +22,13 @@ import com.novasalud.backend.entity.Sede;
 import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.SedeService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/sedes")
 @Validated
+@SecurityRequirement(name = "bearerAuth")
 public class SedeController {
 
     private final SedeService sedeService;

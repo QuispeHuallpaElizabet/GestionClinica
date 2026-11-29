@@ -24,6 +24,9 @@ import com.novasalud.backend.dto.MedicoActualizacionRequest;
 import com.novasalud.backend.dto.MedicoRegistroRequest;
 import com.novasalud.backend.dto.MedicoResponse;
 import com.novasalud.backend.service.MedicoService;
+
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import com.novasalud.backend.security.UsuarioPrincipal;
 
 import jakarta.validation.Valid;
@@ -31,6 +34,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/medicos")
 @Validated
+@SecurityRequirement(name = "bearerAuth")
 public class MedicoController {
 
     private final MedicoService medicoService;

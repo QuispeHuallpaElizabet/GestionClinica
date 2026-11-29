@@ -15,6 +15,7 @@ import com.novasalud.backend.dto.LoginResponse;
 import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.AuthService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
@@ -32,6 +33,7 @@ public class AuthController {
     }
 
     @PostMapping("/cambiar-contrasena")
+    @SecurityRequirement(name = "bearerAuth")
     public Map<String, String> cambiarContrasena(
             @Valid @RequestBody CambioContrasenaRequest request,
             @AuthenticationPrincipal UsuarioPrincipal principal) {

@@ -31,7 +31,7 @@
     padding: 22px 24px;
     border: 1px solid rgba(47, 62, 60, 0.08);
     border-radius: var(--radius-lg);
-    background: white;
+    background: var(--color--verde-sutil);
     box-shadow: var(--shadow-sm);
 }
 

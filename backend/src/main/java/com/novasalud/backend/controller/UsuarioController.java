@@ -15,12 +15,14 @@ import com.novasalud.backend.dto.UsuarioRolRequest;
 import com.novasalud.backend.dto.UsuarioRolResponse;
 import com.novasalud.backend.service.UsuarioService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/usuarios")
 @Validated
 @PreAuthorize("hasRole('ADMINISTRADOR')")
+@SecurityRequirement(name = "bearerAuth")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
