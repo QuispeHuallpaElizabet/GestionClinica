@@ -16,12 +16,14 @@ import com.novasalud.backend.dto.RolRequest;
 import com.novasalud.backend.dto.RolResponse;
 import com.novasalud.backend.service.RolService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/roles")
 @Validated
 @PreAuthorize("hasRole('ADMINISTRADOR')")
+@SecurityRequirement(name = "bearerAuth")
 public class RolController {
 
     private final RolService rolService;

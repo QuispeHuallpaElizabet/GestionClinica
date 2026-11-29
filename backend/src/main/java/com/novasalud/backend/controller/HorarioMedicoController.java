@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.novasalud.backend.dto.HorarioMedicoRequest;
 import com.novasalud.backend.dto.HorarioMedicoResponse;
 import com.novasalud.backend.service.HorarioMedicoService;
+
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import com.novasalud.backend.security.UsuarioPrincipal;
 
 import jakarta.validation.Valid;
@@ -27,6 +30,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/horarios")
 @Validated
+@SecurityRequirement(name = "bearerAuth")
 public class HorarioMedicoController {
 
     private final HorarioMedicoService horarioService;

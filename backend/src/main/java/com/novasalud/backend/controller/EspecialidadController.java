@@ -22,11 +22,13 @@ import com.novasalud.backend.dto.EspecialidadResponse;
 import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.EspecialidadService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/especialidades")
 @Validated
+@SecurityRequirement(name = "bearerAuth")
 public class EspecialidadController {
 
     private final EspecialidadService especialidadService;

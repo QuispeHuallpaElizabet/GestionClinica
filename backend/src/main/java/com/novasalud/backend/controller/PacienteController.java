@@ -16,6 +16,7 @@ import com.novasalud.backend.dto.PacienteResponse;
 import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.PacienteService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
 @RestController
@@ -38,6 +39,7 @@ public class PacienteController {
 
     @PostMapping("/registro-asistido")
     @PreAuthorize("hasRole('RECEPCIONISTA')")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<PacienteResponse> registrarAsistido(
             @Valid @RequestBody PacienteRegistroAsistidoRequest request,
             @AuthenticationPrincipal UsuarioPrincipal principal) {
@@ -49,6 +51,7 @@ public class PacienteController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMINISTRADOR')")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<PacienteResponse> crearPerfil(
             @Valid @RequestBody PacienteRequest request) {
 
@@ -58,6 +61,7 @@ public class PacienteController {
 
     @GetMapping
         @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
+        @SecurityRequirement(name = "bearerAuth")
         public ResponseEntity<List<PacienteBusquedaResponse>> listar(
                 @AuthenticationPrincipal UsuarioPrincipal principal) {
 
@@ -66,6 +70,7 @@ public class PacienteController {
 
     @GetMapping("/buscar")
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<List<PacienteBusquedaResponse>> buscar(
             @RequestParam String busqueda,
             @AuthenticationPrincipal UsuarioPrincipal principal) {
@@ -76,6 +81,7 @@ public class PacienteController {
 
     @GetMapping("/buscar-para-cita")
     @PreAuthorize("hasRole('RECEPCIONISTA')")
+    @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<List<PacienteBusquedaResponse>> buscarParaCita(
             @RequestParam String busqueda,
             @AuthenticationPrincipal UsuarioPrincipal principal) {

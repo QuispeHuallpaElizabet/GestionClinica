@@ -23,6 +23,7 @@ import com.novasalud.backend.dto.CitaResponse;
 import com.novasalud.backend.dto.HistorialCitaResponse;
 import com.novasalud.backend.service.CitaService;
 import com.novasalud.backend.service.HistorialCitaService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.novasalud.backend.security.UsuarioPrincipal;
 
 import jakarta.validation.Valid;
@@ -30,6 +31,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/citas")
 @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO', 'PACIENTE')")
+@SecurityRequirement(name = "bearerAuth")
 public class CitaController {
 
     private final CitaService citaService;
