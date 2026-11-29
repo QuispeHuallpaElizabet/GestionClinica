@@ -147,6 +147,17 @@ public class MedicoService {
         return respuesta(medico);
     }
 
+    @Transactional(readOnly = true)
+    public MedicoResponse obtenerDelUsuarioAutenticado(UsuarioPrincipal principal) {
+        if (!principal.tieneRol("MEDICO")) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "La operación requiere un usuario médico");
+        }
+        Medico medico = medicoRepository.findByUsuarioId(principal.getId())
+                .orElseThrow(() -> new BusinessRuleException("No se encontró el perfil del médico autenticado"));
+        return respuesta(medico);
+    }
+
     @Transactional
     public MedicoResponse actualizar(Long id, MedicoActualizacionRequest request) {
         Medico medico = medicoRepository.findByIdForUpdate(id)

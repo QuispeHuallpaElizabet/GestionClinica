@@ -71,3 +71,8 @@ export async function cancelarCita(id, observacion) {
         method: 'PATCH'
     });
 }
+
+export async function cambiarEstadoCita(id, estado) {
+    const params = new URLSearchParams({ valor: estado });
+    return apiFetch(`/citas/${id}/estado?${params.toString()}`, { method: 'PATCH' });
+}
