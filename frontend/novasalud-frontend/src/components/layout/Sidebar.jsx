@@ -45,7 +45,8 @@ const opcionesPorRol = {
 
     MEDICO: [
         { label: 'Inicio', icon: <MdHome />, to: '/medico', end: true },
-        { label: 'Mi agenda', icon: <TfiAgenda />, to: '/medico/agenda' }
+        { label: 'Mi agenda', icon: <TfiAgenda />, to: '/medico/agenda' },
+        { label: 'Mis citas', icon: <MdEvent />, to: '/medico/citas' }
     ],
 
     PACIENTE: [

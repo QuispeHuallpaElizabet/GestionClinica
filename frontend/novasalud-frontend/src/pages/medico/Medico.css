@@ -1,0 +1,66 @@
+.medico-page { max-width: 1440px; margin: 0 auto; color: var(--text-main); }
+.medico-page .page-header { margin-bottom: 26px; }
+.medico-profile { display: flex; align-items: center; gap: 18px; padding: 24px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-lg); background: var(--color-blanco-roto); box-shadow: var(--shadow-sm); }
+.medico-profile__avatar { width: 64px; height: 64px; display: grid; place-items: center; flex: 0 0 64px; border-radius: 50%; background: var(--color-verde-menta); color: var(--color-azul); font-weight: 800; font-size: 1.25rem; }
+.medico-profile h2, .medico-section__heading h2 { margin: 0; color: var(--color-azul); }
+.medico-profile p { margin: 6px 0 0; color: var(--text-muted); }
+.medico-profile p span { padding: 0 5px; }
+.medico-eyebrow { margin: 0 0 5px !important; color: var(--text-soft) !important; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.medico-profile__link { margin-left: auto; color: var(--color-azul-suave); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.medico-profile__link:hover, .medico-section__heading > a:hover { text-decoration: underline; }
+.medico-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 26px; }
+.medico-metrics article { padding: 19px 22px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-md); background: white; }
+.medico-metrics span, .medico-metrics strong { display: block; }
+.medico-metrics span { color: var(--text-muted); font-size: .9rem; }
+.medico-metrics strong { margin-top: 8px; color: var(--color-azul); font-size: 1.8rem; }
+.medico-section { margin: 22px 0; padding: 22px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-lg); background: white; box-shadow: var(--shadow-sm); }
+.medico-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.medico-section__heading p { margin: 5px 0 0; color: var(--text-muted); font-size: .9rem; }
+.medico-section__heading > a { color: var(--color-azul-suave); font-weight: 700; text-decoration: none; }
+.medico-upcoming { display: grid; }
+.medico-upcoming__item { display: flex; align-items: center; gap: 18px; padding: 15px 2px; border-top: 1px solid var(--color-gris-claro); }
+.medico-upcoming__date { width: 72px; display: grid; gap: 3px; text-align: center; color: var(--color-azul); }
+.medico-upcoming__date strong { text-transform: capitalize; }
+.medico-upcoming__date span { color: var(--text-muted); font-size: .85rem; }
+.medico-upcoming__patient { display: grid; gap: 4px; flex: 1; }
+.medico-upcoming__patient span { color: var(--text-muted); font-size: .86rem; }
+.medico-dashboard__button { width: auto; margin-top: 14px; padding: 12px 18px; color: var(--color-blanco-roto); text-decoration: none; }
+.medico-empty { padding: 24px; border-radius: var(--radius-md); background: var(--color--verde-sutil); color: var(--text-muted); text-align: center; }
+.medico-alert { margin-bottom: 18px; padding: 13px 16px; border-radius: var(--radius-sm); }
+.medico-alert--error { color: #8e2a2a; background: #fff0ed; }
+.medico-alert--success { color: #246344; background: #e9f6ed; }
+.medico-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.medico-date-nav { display: flex; align-items: center; gap: 10px; }
+.medico-date-nav .btn { width: auto; min-width: 42px; padding: 8px 13px; }
+.medico-date-input { position: relative; display: flex; align-items: center; min-height: 42px; font-weight: 700; text-transform: capitalize; }
+.medico-date-input input { width: 30px; height: 35px; margin-left: 8px; border: 0; background: transparent; color: transparent; cursor: pointer; }
+.medico-date-input input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .7; }
+.medico-view-switch { display: flex; padding: 4px; border-radius: var(--radius-sm); background: var(--color-gris-claro); }
+.medico-view-switch button { padding: 8px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font: inherit; }
+.medico-view-switch button.is-active { background: white; color: var(--color-azul); box-shadow: var(--shadow-sm); font-weight: 700; }
+.medico-agenda-day { margin-top: 16px; }
+.medico-filters { display: flex; align-items: end; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+.medico-filters label { display: grid; gap: 7px; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+.medico-filters input, .medico-filters select { min-width: 180px; height: 42px; padding: 0 12px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-sm); background: white; color: var(--text-main); font: inherit; }
+.medico-filters label:first-child input { min-width: 250px; }
+.medico-row-actions { display: flex; align-items: center; justify-content: flex-start; gap: 12px; white-space: nowrap; }
+.medico-row-actions .btn { width: auto; padding: 8px 11px; font-size: .8rem; }
+.medico-text-button { padding: 0; border: 0; background: none; color: var(--color-azul-suave); cursor: pointer; font: inherit; font-weight: 700; }
+.medico-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+.medico-detail div { min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--color-gris-claro); }
+.medico-detail dt { margin-bottom: 5px; color: var(--text-muted); font-size: .78rem; }
+.medico-detail dd { margin: 0; font-weight: 650; }
+@media (max-width: 760px) {
+    .medico-profile { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
+    .medico-profile__link { margin-left: 82px; }
+    .medico-metrics { gap: 9px; }
+    .medico-metrics article { padding: 15px 12px; }
+    .medico-metrics span { font-size: .78rem; }
+    .medico-metrics strong { font-size: 1.5rem; }
+    .medico-toolbar { align-items: flex-start; flex-direction: column; }
+    .medico-filters { align-items: stretch; flex-direction: column; }
+    .medico-filters input, .medico-filters select, .medico-filters label:first-child input { width: 100%; min-width: 0; }
+    .medico-section { padding: 16px; }
+    .medico-row-actions { align-items: flex-start; flex-direction: column; }
+    .medico-detail { grid-template-columns: 1fr; }
+}
