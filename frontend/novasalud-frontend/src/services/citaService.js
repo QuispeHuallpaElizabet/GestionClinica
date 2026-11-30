@@ -76,3 +76,7 @@ export async function cambiarEstadoCita(id, estado) {
     const params = new URLSearchParams({ valor: estado });
     return apiFetch(`/citas/${id}/estado?${params.toString()}`, { method: 'PATCH' });
 }
+
+export async function obtenerHistorialCita(id) {
+    return apiFetch(`/citas/${id}/historial`);
+}

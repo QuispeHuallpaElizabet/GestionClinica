@@ -1,0 +1,103 @@
+.paciente-page { max-width: 1440px; margin: 0 auto; color: var(--text-main); }
+.paciente-page .page-header { margin-bottom: 26px; }
+
+/* Alertas */
+.paciente-alert { margin-bottom: 18px; padding: 13px 16px; border-radius: var(--radius-sm); }
+.paciente-alert--error { color: #8e2a2a; background: #fff0ed; }
+.paciente-alert--success { color: #246344; background: #e9f6ed; }
+
+/* Tarjetas de resumen */
+.paciente-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 26px; }
+.paciente-metrics article { padding: 19px 22px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-md); background: white; }
+.paciente-metrics span, .paciente-metrics strong { display: block; }
+.paciente-metrics span { color: var(--text-muted); font-size: .9rem; }
+.paciente-metrics strong { margin-top: 8px; color: var(--color-azul); font-size: 1.5rem; }
+
+/* Secciones */
+.paciente-section { margin: 22px 0; padding: 22px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-lg); background: white; box-shadow: var(--shadow-sm); }
+.paciente-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.paciente-section__heading h2 { margin: 0; color: var(--color-azul); }
+.paciente-section__heading p { margin: 5px 0 0; color: var(--text-muted); font-size: .9rem; }
+.paciente-section__heading > a { color: var(--color-azul-suave); font-weight: 700; text-decoration: none; }
+.paciente-section__heading > a:hover { text-decoration: underline; }
+.paciente-empty { padding: 24px; border-radius: var(--radius-md); background: var(--color--verde-sutil); color: var(--text-muted); text-align: center; }
+.paciente-dashboard__button { width: auto; margin-top: 18px; padding: 12px 22px; color: var(--color-blanco-roto); text-decoration: none; }
+
+/* Detalle (dl) */
+.paciente-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+.paciente-detail div { min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--color-gris-claro); }
+.paciente-detail dt { margin-bottom: 5px; color: var(--text-muted); font-size: .78rem; }
+.paciente-detail dd { margin: 0; font-weight: 650; }
+
+/* Filtros y tabla */
+.paciente-filters { display: flex; align-items: end; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+.paciente-filters__item { display: grid; gap: 7px; min-width: 200px; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+.paciente-filters__item input { height: 42px; padding: 0 12px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-sm); background: white; color: var(--text-main); font: inherit; }
+.paciente-filters .btn { width: auto; height: 42px; padding: 0 18px; }
+.paciente-row-actions { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.paciente-text-button { padding: 0; border: 0; background: none; color: var(--color-azul-suave); cursor: pointer; font: inherit; font-weight: 700; }
+.paciente-text-button:hover { text-decoration: underline; }
+.paciente-text-button--danger { color: #914343; }
+.paciente-hint { color: var(--text-soft); font-size: .8rem; }
+
+/* Reserva guiada */
+.paciente-steps { display: flex; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; flex-wrap: wrap; }
+.paciente-steps li { flex: 1 1 130px; }
+.paciente-step { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-md); background: white; color: var(--text-muted); font: inherit; font-size: .82rem; text-align: left; cursor: default; }
+.paciente-step__number { display: grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-gris-claro); font-size: .78rem; font-weight: 800; }
+.paciente-step.is-active { border-color: var(--color-azul-suave); color: var(--color-azul); font-weight: 700; }
+.paciente-step.is-active .paciente-step__number { background: var(--color-azul-suave); color: var(--color-blanco-roto); }
+.paciente-step.is-done { color: var(--color-azul); cursor: pointer; }
+.paciente-step.is-done .paciente-step__number { background: var(--color-verde-menta); }
+.paciente-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.paciente-option { display: grid; gap: 6px; padding: 16px 18px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-md); background: var(--color-blanco-roto); color: var(--text-main); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
+.paciente-option:hover { border-color: var(--color-azul-suave); box-shadow: var(--shadow-sm); }
+.paciente-option.is-selected { border-color: var(--color-azul-suave); background: var(--color-azul-palido); box-shadow: 0 0 0 2px var(--color-verde-menta); }
+.paciente-option strong { color: var(--color-azul); }
+.paciente-option span { color: var(--text-muted); font-size: .86rem; }
+.paciente-option--medico { grid-template-columns: 44px 1fr; align-items: center; column-gap: 12px; }
+.paciente-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-verde-menta); color: var(--color-azul) !important; font-weight: 800; font-size: .95rem !important; }
+.paciente-date { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; }
+.paciente-date label { display: grid; gap: 7px; color: var(--text-muted); font-size: .82rem; font-weight: 700; }
+.paciente-date input { min-width: 220px; height: 42px; padding: 0 12px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-sm); background: white; color: var(--text-main); font: inherit; }
+.paciente-date .btn { width: auto; height: 42px; padding: 0 20px; }
+.paciente-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.paciente-slot { padding: 10px 8px; border: 1px solid var(--color-gris-claro); border-radius: var(--radius-sm); background: white; color: var(--color-azul); font: inherit; font-weight: 700; cursor: pointer; }
+.paciente-slot:hover { border-color: var(--color-azul-suave); background: var(--color--verde-sutil); }
+.paciente-slot.is-selected { border-color: var(--color-azul-suave); background: var(--color-azul-suave); color: var(--color-blanco-roto); }
+.paciente-motivo { margin: 20px 0; }
+.paciente-wizard__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.paciente-wizard__actions .btn, .paciente-confirmar { width: auto; padding: 11px 22px; }
+.paciente-success { display: grid; gap: 16px; justify-items: start; }
+.paciente-success h2 { margin: 0; color: var(--color-azul); }
+.paciente-success .paciente-detail { width: 100%; }
+.paciente-success__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.paciente-success__actions .btn { width: auto; padding: 11px 22px; text-decoration: none; }
+
+/* Diálogos */
+.paciente-dialog { display: grid; gap: 16px; }
+.paciente-dialog p { margin: 0; line-height: 1.5; }
+.paciente-dialog__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 4px; }
+.paciente-dialog__actions .btn { width: auto; padding: 11px 20px; }
+.paciente-reprogramar { display: grid; gap: 18px; }
+.paciente-reprogramar h3 { margin: 0 0 10px; color: var(--color-azul); font-size: 1rem; }
+
+/* Historial */
+.paciente-history { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.paciente-history li { padding: 10px 12px; border-left: 3px solid var(--color-verde-menta); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--color--verde-sutil); font-size: .86rem; }
+.paciente-history strong { display: block; color: var(--color-azul); }
+.paciente-history span { color: var(--text-muted); }
+
+@media (max-width: 760px) {
+    .paciente-metrics { gap: 9px; }
+    .paciente-metrics article { padding: 15px 12px; }
+    .paciente-metrics span { font-size: .78rem; }
+    .paciente-metrics strong { font-size: 1.05rem; }
+    .paciente-section { padding: 16px; }
+    .paciente-detail { grid-template-columns: 1fr; }
+    .paciente-filters { align-items: stretch; flex-direction: column; }
+    .paciente-row-actions { align-items: flex-start; flex-direction: column; }
+    .paciente-wizard__actions { flex-direction: column-reverse; align-items: stretch; }
+    .paciente-wizard__actions .btn { width: 100%; }
+}
+.paciente-historial-titulo { margin: 22px 0 12px; color: var(--color-azul); font-size: 1rem; }

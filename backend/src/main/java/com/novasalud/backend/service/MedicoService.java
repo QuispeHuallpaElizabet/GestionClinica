@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.novasalud.backend.dto.AgendaCitaResponse;
 import com.novasalud.backend.dto.DisponibilidadResponse;
 import com.novasalud.backend.dto.MedicoActualizacionRequest;
+import com.novasalud.backend.dto.MedicoPublicoResponse;
 import com.novasalud.backend.dto.MedicoRegistroRequest;
 import com.novasalud.backend.dto.MedicoResponse;
 import com.novasalud.backend.entity.Cita;
@@ -39,8 +40,8 @@ import com.novasalud.backend.repository.RolRepository;
 import com.novasalud.backend.repository.SedeRepository;
 import com.novasalud.backend.repository.UsuarioRepository;
 import com.novasalud.backend.repository.UsuarioRolRepository;
-import com.novasalud.backend.security.SecurityConstants;
 import com.novasalud.backend.security.AutorizacionService;
+import com.novasalud.backend.security.SecurityConstants;
 import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.validation.DuracionCitaRules;
 
@@ -239,6 +240,20 @@ public class MedicoService {
         }
         libres.sort(Comparator.comparing(DisponibilidadResponse::horaInicio));
         return libres;
+    }
+
+    @Transactional(readOnly = true)
+    public List<MedicoPublicoResponse> listarPorSedeYEspecialidad(Long sedeId, Long especialidadId) {
+        obtenerSedeActiva(sedeId);
+        obtenerEspecialidadActiva(especialidadId);
+        return medicoRepository.findByEstado(EstadoGenerico.ACTIVO).stream()
+                .filter(m -> m.getUsuario().getEstado() == EstadoGenerico.ACTIVO)
+                .filter(m -> m.getSede() != null && m.getSede().getIdSede().equals(sedeId))
+                .filter(m -> m.getEspecialidad() != null
+                        && m.getEspecialidad().getIdEspecialidad().equals(especialidadId))
+                .map(m -> new MedicoPublicoResponse(m.getId(), m.getUsuario().getNombres(),
+                        m.getUsuario().getApellidos()))
+                .toList();
     }
 
     @Transactional(readOnly = true)

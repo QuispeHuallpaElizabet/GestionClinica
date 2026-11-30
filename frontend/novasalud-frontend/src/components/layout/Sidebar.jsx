@@ -10,7 +10,6 @@ import {
     FaUserMd,
     FaCalendarAlt,
     FaSignOutAlt,
-    FaUser
     } from 'react-icons/fa';
 
 import {
@@ -51,9 +50,8 @@ const opcionesPorRol = {
 
     PACIENTE: [
         { label: 'Inicio', icon: <MdHome />, to: '/paciente', end: true },
-        { label: 'Buscar médicos', icon: <FaUserMd />, to: '/paciente/medicos' },
+        { label: 'Reservar cita', icon: <FaCalendarAlt />, to: '/paciente/reservar' },
         { label: 'Mis citas', icon: <MdEvent />, to: '/paciente/citas' },
-        { label: 'Mi perfil', icon: <FaUser />, to: '/paciente/perfil' }
     ]
 };
 
