@@ -70,10 +70,15 @@ public class SedeService {
     }
 
     @Transactional 
-    public void desactivarSede(Long id){
+    public void desactivarSede(Long id) {
+        cambiarEstado(id, false);
+    }
+
+    @Transactional
+    public void cambiarEstado(Long id, boolean activo) {
         Sede sede = sedeRepository.findById(id)
                 .orElseThrow(() -> new BusinessRuleException("Sede no encontrada con ID: " + id));
-        sede.setEstado(EstadoGenerico.INACTIVO);
+        sede.setEstado(activo ? EstadoGenerico.ACTIVO : EstadoGenerico.INACTIVO);
         sedeRepository.save(sede);
     }
 }

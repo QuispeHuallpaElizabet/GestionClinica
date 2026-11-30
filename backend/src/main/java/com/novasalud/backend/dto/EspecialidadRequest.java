@@ -13,6 +13,9 @@ public class EspecialidadRequest {
     @Size(min = 3, max = 100, message = "El nombre debe tener entre 3 y 100 caracteres")
     private String nombre;
 
+    @Size(max = 500, message = "La descripción no debe exceder 500 caracteres")
+    private String descripcion;
+
     @NotNull(message = "La duración de la cita es obligatoria")
     @Min(value = 5, message = "La duración mínima de la cita es 5 minutos")
     @Max(value = 240, message = "La duración máxima de la cita es 240 minutos")
@@ -28,6 +31,8 @@ public class EspecialidadRequest {
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 
     public Integer getDuracionCitaMin() { return duracionCitaMin; }
     public void setDuracionCitaMin(Integer duracionCitaMin) { this.duracionCitaMin = duracionCitaMin; }

@@ -13,13 +13,13 @@
 }
 
 .btn--primary {
-    color: var(--color-blanco-roto);
-    background: var(--color-azul-suave);
+    color: #FFFFFF;
+    background: var(--color-azul);
 }
 
 .btn--primary:hover:not(:disabled) {
-    background: var(--color-azul);
-    box-shadow: 0 6px 20px rgba(75, 99, 96, 0.25);
+    background: var(--color-azul-oscuro);
+    box-shadow: 0 6px 20px rgba(0, 120, 170, 0.25);
 }
 
 .btn--primary:active:not(:disabled) {

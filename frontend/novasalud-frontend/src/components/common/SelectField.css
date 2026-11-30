@@ -26,7 +26,7 @@
 
 .select-field__select:focus {
     border-color: var(--color-azul-suave);
-    box-shadow: 0 0 0 3px rgba(75, 99, 96, 0.12);
+    box-shadow: 0 0 0 3px rgba(0, 120, 170, 0.12);
 }
 
 .select-field__select:disabled {

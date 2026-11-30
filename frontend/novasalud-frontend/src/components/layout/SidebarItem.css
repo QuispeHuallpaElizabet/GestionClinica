@@ -17,12 +17,12 @@
 
 .sidebar-item:hover {
     background-color: var(--color-azul-palido);
-    color: var(--color-azul-suave);
+    color: var(--color-azul);
 }
 
 .sidebar-item--active {
     background-color: var(--color-azul-palido);
-    color: var(--color-azul-suave);
+    color: var(--color-azul);
     font-weight: 600;
 }
 
@@ -38,4 +38,9 @@
 
 .sidebar-item__label {
     white-space: nowrap;
+}
+
+.sidebar-item--active {
+    font-weight: 600;
+    box-shadow: inset 4px 0 0 var(--color-amarillo);
 }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.novasalud.backend.dto.SedeRequest;
@@ -54,8 +55,9 @@ public class SedeController {
 
     @PatchMapping("/{id}/estado")
     @PreAuthorize("hasRole('ADMINISTRADOR')")
-    public Map<String, String> desactivar(@PathVariable Long id) {
-        sedeService.desactivarSede(id);
-        return Map.of("mensaje", "Sede desactivada correctamente");
+    public Map<String, String> cambiarEstado(@PathVariable Long id,
+            @RequestParam(defaultValue = "false") boolean activo) {
+        sedeService.cambiarEstado(id, activo);
+        return Map.of("mensaje", activo ? "Sede activada correctamente" : "Sede desactivada correctamente");
     }
 }

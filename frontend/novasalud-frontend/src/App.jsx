@@ -6,6 +6,10 @@ import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import CambioContrasena from './pages/CambioContrasena';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import Usuarios from './pages/admin/Usuarios';
+import Sedes from './pages/admin/Sedes';
+import Especialidades from './pages/admin/Especialidades';
+import Horarios from './pages/admin/Horarios';
 import MedicoDashboard from './pages/medico/MedicoDashboard';
 import PacienteDashboard from './pages/paciente/PacienteDashboard';
 import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard';
@@ -39,6 +43,22 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+                {[
+                    ['/admin/usuarios', <Usuarios />],
+                    ['/admin/sedes', <Sedes />],
+                    ['/admin/especialidades', <Especialidades />],
+                    ['/admin/horarios', <Horarios />]
+                ].map(([path, pagina]) => (
+                    <Route
+                        key={path}
+                        path={path}
+                        element={
+                            <ProtectedRoute rolesPermitidos={['ADMINISTRADOR']}>
+                                {pagina}
+                            </ProtectedRoute>
+                        }
+                    />
+                ))}
 
                 {/* Panel médico */}
                 <Route

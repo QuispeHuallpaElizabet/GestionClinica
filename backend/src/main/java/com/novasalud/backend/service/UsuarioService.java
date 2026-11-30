@@ -1,5 +1,6 @@
 package com.novasalud.backend.service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -10,9 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.novasalud.backend.dto.DatosPersonalesRequest;
 import com.novasalud.backend.dto.EmpleadoRegistroRequest;
+import com.novasalud.backend.dto.UsuarioActualizacionRequest;
 import com.novasalud.backend.dto.UsuarioResponse;
 import com.novasalud.backend.dto.UsuarioRolRequest;
 import com.novasalud.backend.dto.UsuarioRolResponse;
+import com.novasalud.backend.entity.Medico;
+import com.novasalud.backend.entity.Paciente;
 import com.novasalud.backend.entity.Rol;
 import com.novasalud.backend.entity.Recepcionista;
 import com.novasalud.backend.entity.Sede;
@@ -28,6 +32,7 @@ import com.novasalud.backend.repository.PacienteRepository;
 import com.novasalud.backend.repository.UsuarioRepository;
 import com.novasalud.backend.repository.UsuarioRolRepository;
 import com.novasalud.backend.security.SecurityConstants;
+import com.novasalud.backend.security.UsuarioPrincipal;
 
 @Service
 public class UsuarioService {
@@ -42,11 +47,13 @@ public class UsuarioService {
     private final MedicoRepository medicoRepository;
     private final PacienteRepository pacienteRepository;
     private final PasswordEncoder passwordEncoder;
+    private final MedicoService medicoService;
 
     public UsuarioService(UsuarioRepository usuarioRepository, RolRepository rolRepository,
             UsuarioRolRepository usuarioRolRepository, SedeRepository sedeRepository,
             RecepcionistaRepository recepcionistaRepository, MedicoRepository medicoRepository,
-            PacienteRepository pacienteRepository, PasswordEncoder passwordEncoder) {
+            PacienteRepository pacienteRepository, PasswordEncoder passwordEncoder,
+            MedicoService medicoService) {
         this.usuarioRepository = usuarioRepository;
         this.rolRepository = rolRepository;
         this.usuarioRolRepository = usuarioRolRepository;
@@ -55,6 +62,7 @@ public class UsuarioService {
         this.medicoRepository = medicoRepository;
         this.pacienteRepository = pacienteRepository;
         this.passwordEncoder = passwordEncoder;
+        this.medicoService = medicoService;
     }
 
     @Transactional
@@ -146,6 +154,69 @@ public class UsuarioService {
         usuarioRol = usuarioRolRepository.save(usuarioRol);
         return new UsuarioRolResponse(usuarioRol.getId(), usuario.getId(), rol.getId(), rol.getNombre(),
                 usuarioRol.getEstado());
+    }
+
+    @Transactional(readOnly = true)
+    public List<UsuarioResponse> listar() {
+        return usuarioRepository.findAll().stream()
+                .sorted(Comparator.comparing(Usuario::getApellidos, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(Usuario::getNombres, String.CASE_INSENSITIVE_ORDER))
+                .map(this::respuesta)
+                .toList();
+    }
+
+    @Transactional
+    public UsuarioResponse actualizar(Long id, UsuarioActualizacionRequest request) {
+        Usuario usuario = usuarioRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new BusinessRuleException("Usuario no encontrado"));
+
+        String correo = request.getCorreo().trim();
+        if (usuarioRepository.existsByCorreoIgnoreCaseAndIdNot(correo, id)) {
+            throw new BusinessRuleException("Ya existe otro usuario con ese correo");
+        }
+
+        Paciente paciente = pacienteRepository.findByUsuarioId(id).orElse(null);
+        if (paciente != null && pacienteRepository.existsByCorreoIgnoreCaseAndIdNot(correo, paciente.getId())) {
+            throw new BusinessRuleException("Ya existe otro paciente con ese correo");
+        }
+
+        usuario.setNombres(request.getNombres().trim());
+        usuario.setApellidos(request.getApellidos().trim());
+        usuario.setTelefono(request.getTelefono().trim());
+        usuario.setCorreo(correo);
+        usuario.setFechaNacimiento(request.getFechaNacimiento());
+        usuario = usuarioRepository.save(usuario);
+
+        // El perfil de paciente guarda una copia de los datos personales: se mantiene sincronizada.
+        if (paciente != null) {
+            paciente.setNombres(usuario.getNombres());
+            paciente.setApellidos(usuario.getApellidos());
+            paciente.setTelefono(usuario.getTelefono());
+            paciente.setCorreo(usuario.getCorreo());
+            paciente.setFechaNacimiento(usuario.getFechaNacimiento());
+            pacienteRepository.save(paciente);
+        }
+        return respuesta(usuario);
+    }
+
+    @Transactional
+    public UsuarioResponse cambiarEstado(Long id, boolean activo, UsuarioPrincipal principal) {
+        if (!activo && principal != null && id.equals(principal.getId())) {
+            throw new BusinessRuleException("No puedes desactivar tu propia cuenta");
+        }
+
+        // Los médicos se gestionan con su propia regla (no desactivar con citas futuras pendientes).
+        Medico medico = medicoRepository.findByUsuarioId(id).orElse(null);
+        if (medico != null) {
+            medicoService.cambiarEstado(medico.getId(), activo);
+            return respuesta(usuarioRepository.findById(id)
+                    .orElseThrow(() -> new BusinessRuleException("Usuario no encontrado")));
+        }
+
+        Usuario usuario = usuarioRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new BusinessRuleException("Usuario no encontrado"));
+        usuario.setEstado(activo ? EstadoGenerico.ACTIVO : EstadoGenerico.INACTIVO);
+        return respuesta(usuarioRepository.save(usuario));
     }
 
     UsuarioResponse respuesta(Usuario u) {

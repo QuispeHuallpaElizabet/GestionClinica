@@ -43,6 +43,7 @@ public class EspecialidadService {
             throw new BusinessRuleException("Ya existe una especialidad con el nombre " + nombre);
         }
         Especialidad especialidad = new Especialidad(nombre, request.getDuracionCitaMin(), EstadoGenerico.ACTIVO);
+        especialidad.setDescripcion(normalizarDescripcion(request.getDescripcion()));
         return respuesta(especialidadRepository.save(especialidad));
     }
 
@@ -58,6 +59,7 @@ public class EspecialidadService {
         citaFuturaValidator.validarCambioDuracion(especialidad, request.getDuracionCitaMin());
         especialidad.setNombre(nombre);
         especialidad.setDuracionCitaMin(request.getDuracionCitaMin());
+        especialidad.setDescripcion(normalizarDescripcion(request.getDescripcion()));
         return respuesta(especialidadRepository.save(especialidad));
     }
 
@@ -76,6 +78,13 @@ public class EspecialidadService {
                         && !e.getIdEspecialidad().equals(idExcluido));
     }
 
+    private String normalizarDescripcion(String descripcion) {
+        if (descripcion == null || descripcion.isBlank()) {
+            return null;
+        }
+        return descripcion.trim();
+    }
+
     private void validarDuracion(Integer duracion) {
         if (!DuracionCitaRules.esValida(duracion)) {
             throw new BusinessRuleException("La duración de la cita debe ser múltiplo de 15 minutos y estar entre 5 y 240 minutos");
@@ -83,6 +92,6 @@ public class EspecialidadService {
     }
 
     private EspecialidadResponse respuesta(Especialidad e) {
-        return new EspecialidadResponse(e.getIdEspecialidad(), e.getNombre(), e.getDuracionCitaMin(), e.getEstado());
+        return new EspecialidadResponse(e.getIdEspecialidad(), e.getNombre(), e.getDescripcion(), e.getDuracionCitaMin(), e.getEstado());
     }
 }

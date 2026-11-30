@@ -46,6 +46,11 @@ public class HorarioMedicoService {
     }
 
     @Transactional(readOnly = true)
+    public List<HorarioMedicoResponse> listar() {
+        return horarioRepository.findAll().stream().map(this::respuesta).toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<HorarioMedicoResponse> listarPorMedico(Long medicoId, UsuarioPrincipal principal) {
         Medico medico = medicoRepository.findById(medicoId)
                 .orElseThrow(() -> new BusinessRuleException("Médico no encontrado"));
