@@ -198,6 +198,15 @@ public class PacienteService {
                 .toList();
     }
 
+    // Perfil del paciente que inició sesión (vista del paciente).
+    @Transactional(readOnly = true)
+    public PacienteResponse obtenerPerfilAutenticado(UsuarioPrincipal principal) {
+        Paciente paciente = pacienteRepository.findByUsuarioId(principal.getId())
+                .orElseThrow(() -> new BusinessRuleException(
+                        "No se encontró el perfil de paciente de la cuenta autenticada"));
+        return toResponse(paciente);
+    }
+
     private void asignarRolPaciente(Usuario usuario) {
         usuario = usuarioRepository.findByIdForUpdate(usuario.getId())
                 .orElseThrow(() -> new BusinessRuleException("Usuario no encontrado"));

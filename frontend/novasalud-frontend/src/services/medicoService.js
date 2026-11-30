@@ -33,3 +33,8 @@ export function cambiarEstadoMedico(id, activo) {
         method: 'PATCH'
     });
 }
+// Médicos activos de una sede y especialidad (vista del paciente).
+export function listarMedicosPorSedeEspecialidad(sedeId, especialidadId) {
+    const params = new URLSearchParams({ sedeId, especialidadId });
+    return apiFetch(`/medicos/catalogo?${params.toString()}`);
+}

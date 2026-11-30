@@ -59,6 +59,16 @@ public class PacienteController {
                 .body(pacienteService.crearPerfilClinico(request));
     }
 
+    // Perfil del paciente autenticado (vista del paciente).
+    @GetMapping("/yo")
+    @PreAuthorize("hasRole('PACIENTE')")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<PacienteResponse> obtenerMiPerfil(
+            @AuthenticationPrincipal UsuarioPrincipal principal) {
+
+        return ResponseEntity.ok(pacienteService.obtenerPerfilAutenticado(principal));
+    }
+
     @GetMapping
         @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA')")
         @SecurityRequirement(name = "bearerAuth")

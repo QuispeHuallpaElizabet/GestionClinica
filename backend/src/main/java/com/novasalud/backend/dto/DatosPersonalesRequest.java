@@ -5,6 +5,7 @@ package com.novasalud.backend.dto;
  * (PacienteRegistroRequest, MedicoRegistroRequest, EmpleadoRegistroRequest).
  */
 import java.time.LocalDate;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -69,3 +70,4 @@ public class DatosPersonalesRequest {
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
     public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
 }
+
