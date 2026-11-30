@@ -43,6 +43,12 @@ public class HorarioMedicoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(horarioService.crear(request));
     }
 
+    @GetMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
+    public List<HorarioMedicoResponse> listar() {
+        return horarioService.listar();
+    }
+
     @GetMapping("/medico/{medicoId}")
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'RECEPCIONISTA', 'MEDICO')")
     public List<HorarioMedicoResponse> listarPorMedico(@PathVariable Long medicoId,

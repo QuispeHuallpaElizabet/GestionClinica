@@ -1,20 +1,26 @@
 :root {
-    /* Paleta NovaSalud */
-    --color-azul:         #2F3E3C;
-    --color-azul-suave:   #4B6360;
-    --color-verde-menta:  #BDDBD1;
-    --color-gris-claro:   #E7E9E3;
-    --color-blanco-roto:  #FBF9F1;
-    --color-azul-palido:  #E8F0F1;
-    --color-azul-cielo:   #C7E7EC;
-    --color--verde-sutil: #F4F8F7;
+    /* Paleta NovaSalud: azules, amarillo y grises */
+    --color-azul:         #0078AA;   /* Azul principal: botones, títulos, marca */
+    --color-azul-suave:   #3AB4F2;   /* Azul claro: acentos, foco, iconos */
+    --color-verde-menta:  #F5E77E;   /* Amarillo suave: hover secundario, fondos decorativos */
+    --color-gris-claro:   #E4E7EB;   /* Bordes y fondos neutros */
+    --color-blanco-roto:  #F7F9FB;   /* Fondo general de la aplicación */
+    --color-azul-palido:  #E3F3FC;   /* Fondos de chips, avisos informativos */
+    --color-azul-cielo:   #A9DDF8;   /* Degradados y fondos decorativos */
+    --color--verde-sutil: #F2F9FD;   /* Fondo de tarjetas */
+
+    /* Colores adicionales de la paleta */
+    --color-azul-oscuro:  #005F87;
+    --color-amarillo:     #F2DF3A;
+    --color-gris:         #BDBDBD;
+    --color-gris-oscuro:  #858585;
 
     /* Texto */
-    --text-main:          #2F3E3C;
-    --text-muted:         rgba(47, 62, 60, 0.7);
-    --text-soft:          rgba(47, 62, 60, 0.45);
-    --text-on-dark:       #FBF9F1;
-    --text-on-dark-muted: rgba(251, 249, 241, 0.82);
+    --text-main:          #1F2A33;
+    --text-muted:         rgba(31, 42, 51, 0.7);
+    --text-soft:          rgba(31, 42, 51, 0.45);
+    --text-on-dark:       #FFFFFF;
+    --text-on-dark-muted: rgba(255, 255, 255, 0.85);
 
     /* Tipografía */
     --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -25,9 +31,9 @@
     --radius-lg: 20px;
 
     /* Sombras */
-    --shadow-sm: 0 1px 3px rgba(47, 62, 60, 0.08);
-    --shadow-md: 0 4px 20px rgba(47, 62, 60, 0.10);
-    --shadow-lg: 0 20px 60px rgba(47, 62, 60, 0.14);
+    --shadow-sm: 0 1px 3px rgba(0, 72, 102, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 72, 102, 0.10);
+    --shadow-lg: 0 20px 60px rgba(0, 72, 102, 0.14);
 
     /* Transiciones */
     --transition: 0.2s ease;

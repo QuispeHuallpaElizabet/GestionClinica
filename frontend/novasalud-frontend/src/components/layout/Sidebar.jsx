@@ -29,11 +29,9 @@ const opcionesPorRol = {
     ADMINISTRADOR: [
         { label: 'Inicio', icon: <MdHome />, to: '/admin', end: true },
         { label: 'Usuarios', icon: <MdPeople />, to: '/admin/usuarios' },
-        { label: 'Médicos', icon: <FaUserMd />, to: '/admin/medicos' },
         { label: 'Sedes', icon: <MdLocationCity />, to: '/admin/sedes' },
         { label: 'Especialidades', icon: <MdMedicalServices />, to: '/admin/especialidades' },
-        { label: 'Horarios', icon: <FaCalendarAlt />, to: '/admin/horarios' },
-        { label: 'Citas', icon: <MdEvent />, to: '/admin/citas' }
+        { label: 'Horarios', icon: <FaCalendarAlt />, to: '/admin/horarios' }
     ],
 
     RECEPCIONISTA: [

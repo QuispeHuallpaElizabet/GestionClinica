@@ -1,6 +1,26 @@
 import { apiFetch } from './api';
 
-// Para el paciente el backend devuelve solo las especialidades activas.
-export async function listarEspecialidades() {
+export function listarEspecialidades() {
     return apiFetch('/especialidades');
+}
+
+export function crearEspecialidad(datos) {
+    return apiFetch('/especialidades', {
+        method: 'POST',
+        body: JSON.stringify(datos)
+    });
+}
+
+export function actualizarEspecialidad(id, datos) {
+    return apiFetch(`/especialidades/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(datos)
+    });
+}
+
+export function cambiarEstadoEspecialidad(id, activo) {
+    const params = new URLSearchParams({ activo: String(activo) });
+    return apiFetch(`/especialidades/${id}/estado?${params.toString()}`, {
+        method: 'PATCH'
+    });
 }
