@@ -21,14 +21,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.novasalud.backend.dto.AgendaCitaResponse;
 import com.novasalud.backend.dto.DisponibilidadResponse;
 import com.novasalud.backend.dto.MedicoActualizacionRequest;
+import com.novasalud.backend.dto.MedicoPublicoResponse;
 import com.novasalud.backend.dto.MedicoRegistroRequest;
 import com.novasalud.backend.dto.MedicoResponse;
+import com.novasalud.backend.security.UsuarioPrincipal;
 import com.novasalud.backend.service.MedicoService;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-
-import com.novasalud.backend.security.UsuarioPrincipal;
-
 import jakarta.validation.Valid;
 
 @RestController
@@ -84,6 +83,13 @@ public class MedicoController {
             @RequestParam Long sedeId, @RequestParam Long especialidadId,
             @AuthenticationPrincipal UsuarioPrincipal principal) {
         return medicoService.disponibilidad(fecha, sedeId, especialidadId, principal);
+    }
+
+     @GetMapping("/catalogo")
+    @PreAuthorize("hasRole('PACIENTE')")
+    public List<MedicoPublicoResponse> catalogo(@RequestParam Long sedeId,
+            @RequestParam Long especialidadId) {
+        return medicoService.listarPorSedeYEspecialidad(sedeId, especialidadId);
     }
 
     @GetMapping("/{id}/agenda")

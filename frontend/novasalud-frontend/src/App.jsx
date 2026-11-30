@@ -8,6 +8,8 @@ import CambioContrasena from './pages/CambioContrasena';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import MedicoDashboard from './pages/medico/MedicoDashboard';
 import PacienteDashboard from './pages/paciente/PacienteDashboard';
+import ReservaCita from './pages/paciente/ReservaCita';
+import MisCitas from './pages/paciente/MisCitas';
 import RecepcionistaDashboard from './pages/recepcionista/RecepcionistaDashboard';
 import RegistroPaciente from './pages/RegistroPaciente';
 import Pacientes from './pages/recepcionista/Pacientes';
@@ -72,6 +74,23 @@ function App() {
                     element={
                         <ProtectedRoute rolesPermitidos={['PACIENTE']}>
                             <PacienteDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                 <Route
+                    path="/paciente/reservar"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['PACIENTE']}>
+                            <ReservaCita />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/paciente/citas"
+                    element={
+                        <ProtectedRoute rolesPermitidos={['PACIENTE']}>
+                            <MisCitas />
                         </ProtectedRoute>
                     }
                 />

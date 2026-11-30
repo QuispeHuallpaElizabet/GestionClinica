@@ -15,3 +15,4 @@ public interface HistorialCitaRepository extends JpaRepository<HistorialCita, Lo
     List<HistorialCita> buscarPorCita(@Param("citaId") Long citaId);
     
 } 
+
